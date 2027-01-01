@@ -1,0 +1,778 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Every Largest or Near-Largest Set Avoiding p-Term Progressions Modulo p^2 Omits a Full Residue Class},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\1}{\mathbf{1}}
+
+\title[Largest and Near-Largest Sets Avoiding $p$-Term Progressions Modulo $p^2$]{Every Largest or Near-Largest Set Avoiding $p$-Term Progressions Modulo $p^2$ Omits a Full Residue Class}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11B25; Secondary 05D10, 05B25}
+\keywords{arithmetic progressions, cyclic groups, prime squares, extremal rigidity, blocking sets, stability}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25862497}{January 1, 2027, 09:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/QKLHM.JTDQL}{mathpreprints.org/QKLHM.JTDQL}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Halbeisen and Halbeisen (2005) proved that a subset of $\mathbb{Z}/p^2\mathbb{Z}$ containing no $p$-term arithmetic progression of nonzero step has size at most $(p-1)^2$ for every prime $p$. We classify and count all sets attaining this bound: each omits one full residue class modulo $p$ and exactly one point from each of the remaining $p-1$ classes, giving exactly $p^p$ maximum sets. Every set of this kind within one point of the maximum omits a residue class modulo $p$, and for sufficiently large primes the same holds within two points. The proof introduces the Carry-Shift Field Sum over $\mathbb{F}_p^2$ together with a formal derivative identity.
+
+For every odd prime $p$ and any hitting set $H \subseteq \mathbb{Z}/p^2\mathbb{Z}$ meeting every $p$-term arithmetic progression of nonzero step while containing no full residue class modulo $p$, we prove a carry-intersection stability bound in terms of the intersections of a fiber with its translates. For single-point pinning by a unit set $K \subseteq (\mathbb{Z}/p^2\mathbb{Z})^\times$ meeting every unit-step $p$-term progression through $0$, we prove $|K| \ge p+2$ for every prime $p \ge 5$ under $1 \le |K \cap (x + p\mathbb{Z}/p^2\mathbb{Z})| \le p-1$ ($x \in \mathbb{F}_p^\times$), give a multiplicative covering formulation with a Parseval bound, and prove unconditionally (allowing full nonzero fibers as well, provided $K$ meets every nonzero residue class modulo $p$) the growing excess $|K| - p \ge \exp((1/2 - o(1))\sqrt{\log p\,\log\log p})$ as $p \to \infty$ via a Surplus Token Graph across multiple step classes and short cycles.
+
+Combining carry-intersection stability, single-point pinning, and Wilson's theorem yields the unconditional gap $|H| \ge 2p+1$ for every prime $p \ge 5$, while no fiber-free hitting set exists at $p=3$. Consequently, in any $p$-term progression-free subset of $\mathbb{Z}/p^3\mathbb{Z}$, every $p$-coset slice of size $(p-1)^2$ or $(p-1)^2 - 1$ omits an entire residue class modulo $p^2$. For $p \ge 11$, a polynomial-derivative argument forces any fiber-free hitting set of size $2p+1$ to have a fiber of size $p-1$ or $p-2$; combined with the growing pinning excess, this improves the unconditional fiber-free bound to $|H| \ge 2p+2$ (equivalently, at most $(p-1)^2 - 3$ points in any progression-free set meeting every residue class modulo $p$) for all sufficiently large primes $p$.
+
+In the opposite direction, we construct fiber-free hitting sets of size $12$ for $p=5$, size $3p-4$ for every prime $p \ge 7$, and size $3p - 3 - \lfloor \frac{\ln p}{40\ln\ln p} \rfloor$ for all sufficiently large primes $p$. All proofs are purely mathematical, requiring no computer-assisted search or enumeration.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QKLHM.JTDQL}{mathpreprints.org/QKLHM.JTDQL} and \href{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2027-01-01, 09:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25862497}{doi:10.5281/zenodo.25862497} (latest \href{https://doi.org/10.5281/zenodo.25862496}{25862496}) \textperiodcentered{} \href{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction and Main Results}
+
+For integers $n \ge 2$ and $k \ge 2$, let $\alpha(n,k)$ denote the maximum size of a subset $A \subseteq \Z/n\Z$ containing no $k$-term arithmetic progression $a, a+D, \dots, a+(k-1)D$ of nonzero step $D \in (\Z/n\Z)\setminus\{0\}$ (all nonzero steps are forbidden, including multiples of $p$ when $n = p^j$). Halbeisen and Halbeisen~\cite[Corollary~2.4, Theorem~2.5, Proposition~2.7]{HH} proved that $\alpha(p^j,p) \ge (p-1)^j$ for every prime $p$ and $j \ge 1$, determined the exact prime-square value $\alpha(p^2,p) = (p-1)^2$ for every prime $p$, proved $\alpha(27,3) = 8$, and asked~\cite[\S3, p.~123]{HH} whether $\alpha(p^3,p) = (p-1)^3$ for every prime $p > 3$. The $p = 5$ case of that prime-cube question was settled computationally in a companion paper~\cite{Goel26}; the present paper is independent and develops a purely theoretical classification and stability theory in $\Z/p^2\Z$ for all primes $p$, yielding a structural coset-slice consequence in $\Z/p^3\Z$. Yang~\cite[Corollary~3.2, Theorem~3.3]{Y} (crediting Berglund for the odd prime-square case) showed that the standard base-$p$ digit-avoiding construction of size $(p-1)^j$ is maximal under inclusion (for odd primes $p$, with $p=2$ immediate).
+
+The proof of $\alpha(p^2,p) = (p-1)^2$ in~\cite{HH} embeds a single copy of the affine plane $AG(2,p) = \F_p^2$ into $\Z/p^2\Z$ (using progressions of steps $1 + pv$ and $p$) and invokes the affine blocking theorem of Jamison~\cite[Theorem~1]{J} and Brouwer--Schrijver~\cite{BS}: any set meeting every line of $AG(2,p)$ has size at least $2p-1$. In $AG(2,p)$ itself, however, for odd primes $p$ minimum affine blocking sets of size $2p-1$ are far from unique. For instance, two intersecting non-vertical lines together meet every line and contain at most two points in each vertical column. For $p\ge5$ there is even a minimum blocking set containing no full line. From the union of the coordinate axes remove $(1,0)$ and $(0,1)$ and add $(1,1)$ and $(2,-1)$. Only $x=1$, $y=1$ and $x+y=1$ can lose their last point, and the additions meet all three lines. Each axis retains $p-1$ points and every other line contains at most four.
+
+In $\F_p^3 = AG(3,p)$ (where $r_2(\F_2^3) = 1 = (2-1)^3$), Elsholtz et al.~\cite[Theorem~1.1, Theorem~1.7]{E+} used modified planar blocking sets to prove the lower bound $r_p(\F_p^3) \ge (p-1)^3 + p - 2\sqrt{p}$ for every prime $p \ge 5$ (along with an improvement at $p=3$), and Kov\'acs~\cite[Theorem~1.2]{K} subsequently improved this lower bound asymptotically to $r_p(\F_p^3) \ge (p-1)^3 + \frac{1}{8}p^{3/2} - O(p)$ for primes $p \ge 3$, using special layers built from planar blocking sets with a full diagonal and incomplete vertical columns. Moreover, standard single-plane stability theorems in finite geometry do not obstruct fiber-free blocking sets of size $2p-1$: the prime-plane stability theorem of Sz\H{o}nyi and Weiner~\cite[Theorem~2.4]{SW12}, restated in~\cite[Result~1.4, p.~280]{SW}, applies in $PG(2,p)$ only below $\frac{3}{2}(p+1)$ with a positive deficit and a skew-line bound (whereas every affine blocking set has size at least $2p-1 \ge \frac{3}{2}(p+1)$ for all $p \ge 5$), and the punctured Combinatorial Nullstellensatz~\cite[Theorem~5.3]{BSe} (in its dual form, with $t=1$ and a singleton hole) is tight at $2p-2$ after deleting a single column of $AG(2,p)$.
+
+In this paper we show that the cyclic group $\Z/p^2\Z$ behaves fundamentally differently from $AG(2,p)$: the carry shifts between progressions starting at different residues couple the embedded affine planes, forcing exact classification of all extremizers and quantitative stability gaps for fiber-free sets.
+
+\paragraph{Notation.}
+Fix a prime $p$. Every element of $\Z/p^2\Z$ is uniquely represented as $x + pz \pmod{p^2}$ with $x \in \{0,1,\dots,p-1\}$ and $z \in \F_p$ (viewing $z$ via its representative in $\{0,\dots,p-1\}$, which is well-defined modulo $p^2$ because shifting $z$ by $p$ shifts $x+pz$ by $p^2$). For a subset $H \subseteq \Z/p^2\Z$ and each $x \in \{0,1,\dots,p-1\}$, we define the \emph{fiber}
+\[
+H_x := \{z \in \F_p : x + pz \in H\}, \qquad h_x := |H_x|.
+\]
+We call $H$ a \emph{$p$-AP hitting set} if $H$ meets every $p$-term arithmetic progression of nonzero step in $\Z/p^2\Z$; equivalently, its complement $A := (\Z/p^2\Z)\setminus H$ is $p$-AP-free, with $|A| = p^2 - |H|$. We call a step $D \in (\Z/p^2\Z)^\times$ (i.e., an invertible residue modulo $p^2$) a \emph{unit step}. Since every coset $x + p\Z/p^2\Z$ is a $p$-term progression of step $p \not\equiv 0 \pmod{p^2}$, every $p$-AP hitting set satisfies $h_x \ge 1$ for all $x$. We say that a $p$-AP hitting set $H$ is \emph{fiber-free} if $H$ contains no full $p$-coset, i.e., $1 \le h_x \le p-1$ for every $x \in \{0,1,\dots,p-1\}$ (equivalently, $A = (\Z/p^2\Z)\setminus H$ meets every $p$-coset $x + p\Z/p^2\Z$).
+
+\medskip
+
+Our first theorem completely classifies and counts all maximum $p$-AP-free sets in $\Z/p^2\Z$.
+
+\begin{theorem}[Exact extremal rigidity]\label{thm:rigidity}
+Let $p$ be a prime, and let $A \subseteq \Z/p^2\Z$ contain no $p$-term arithmetic progression of nonzero step. If $|A| = (p-1)^2$, then there exists a unique residue $r \in \{0,1,\dots,p-1\}$ such that
+\[
+A \cap (r + p\Z/p^2\Z) = \emptyset
+\qquad\text{and}\qquad
+|A \cap (x + p\Z/p^2\Z)| = p-1 \quad\text{for all } x \not\equiv r \pmod p.
+\]
+Conversely, every such subset avoids all $p$-term arithmetic progressions of nonzero step. Consequently, $\Z/p^2\Z$ has exactly $p^p$ maximum $p$-AP-free subsets.
+\end{theorem}
+
+Next we quantify the minimum excess of any fiber-free $p$-AP hitting set above the extremal size $2p-1$. For a fiber $H_r \subseteq \F_p$, let
+\[
+k_r := \min_{d \in \F_p^\times} |H_r \cap (H_r - d)|
+\]
+denote its minimum nonzero shift overlap.
+
+\begin{theorem}[Carry-intersection stability]\label{thm:stability}
+Let $p$ be an odd prime, and let $H \subseteq \Z/p^2\Z$ be a fiber-free $p$-AP hitting set. For every $r \in \{0,1,\dots,p-1\}$, we have $k_r \le \lfloor h_r(h_r-1)/(p-1)\rfloor$, and:
+\begin{enumerate}
+\item If $k_r \ge 1$, then
+\[
+|H| \ge 2p - 1 + (h_r - k_r) \ge 2p - 1 + \left\lceil \frac{h_r(p - h_r)}{p - 1} \right\rceil.
+\]
+\item If $k_r = 0$, then $|H| \ge 2p - 2 + h_r$. Moreover, equality $|H| = 2p - 2 + h_r$ forces
+\[
+\prod_{x \neq r} (x - r)^{h_x - 1} \equiv 1 \pmod p.
+\]
+\end{enumerate}
+In particular, if some fiber satisfies $h_r \in [t, p-t]$ ($0 < t \le p/2$), then
+\[
+|H| \ge 2p - 1 + \min\!\left(\lceil t \rceil - 1,\; \left\lceil \frac{t(p-t)}{p-1} \right\rceil\right).
+\]
+For example, any fiber with $h_r \in [p/4, 3p/4]$ forces $|H| \ge \frac{35}{16}p - 1$ for every prime $p \ge 13$ (and $|H| \ge \frac{35}{16}p - 2$ for every odd prime $p$).
+\end{theorem}
+
+Theorem~\ref{thm:stability} leaves two extreme regimes: sets with one very large fiber ($h_r = p-1$) and sets with all fibers small. The first regime is governed by single-point pinning.
+
+\begin{theorem}[Single-point pinning bound]\label{thm:pinning}
+Let $p \ge 5$ be a prime, and let $K \subseteq (\Z/p^2\Z)\setminus p\Z/p^2\Z$ satisfy $h_x := |K \cap (x + p\Z/p^2\Z)| \in \{1,\dots,p-1\}$ for every $x \in \{1,\dots,p-1\}$. If $K$ meets every $p$-term arithmetic progression of step $D \in (\Z/p^2\Z)^\times$ containing $0$, then
+\[
+|K| \ge p + 2.
+\]
+\end{theorem}
+
+Combining Theorems~\ref{thm:stability} and~\ref{thm:pinning} with Wilson's theorem gives an unconditional stability gap for every prime $p \ge 5$ (complementing the direct nonexistence at $p = 3$), along with a structural consequence for $p$-coset slices in $\Z/p^3\Z$.
+
+\begin{theorem}[Unconditional fiber-free stability gap]\label{thm:gap}
+For $p = 3$, no fiber-free $3$-AP hitting set exists in $\Z/9\Z$ (every subset of $\Z/9\Z$ meeting all three residue classes modulo $3$ contains a $3$-AP of nonzero step). For every prime $p \ge 5$, every fiber-free $p$-AP hitting set $H \subseteq \Z/p^2\Z$ satisfies
+\[
+|H| \ge 2p + 1.
+\]
+Equivalently, every $p$-AP-free subset $A \subseteq \Z/p^2\Z$ meeting every coset $x + p\Z/p^2\Z$ satisfies $|A| \le (p-1)^2 - 2$.
+\end{theorem}
+
+\begin{corollary}[Coset-slice rigidity in $\Z/p^3\Z$]\label{cor:p3}
+Let $p$ be a prime and let $A \subseteq \Z/p^3\Z$ contain no $p$-term arithmetic progression of nonzero step. Every $p$-coset slice $A_c := A \cap (c + p\Z/p^3\Z)$ ($c \in \{0,\dots,p-1\}$) of size $(p-1)^2$ or $(p-1)^2 - 1$ omits an entire $p^2$-coset $c + pr_c + p^2\Z/p^3\Z$ for some $r_c \in \{0,\dots,p-1\}$.
+\end{corollary}
+
+For primes $p\ge11$ at the threshold $|H| = 2p+1$, we eliminate all small-fiber configurations by a polynomial-derivative argument in $\F_p[X]$, reducing the next improvement of Theorem~\ref{thm:gap} from $2p+1$ to $2p+2$ purely to the pinning regime.
+
+\begin{theorem}[Polynomial-derivative elimination at $2p+1$]\label{thm:elim}
+Let $p \ge 11$ be a prime, and let $H \subseteq \Z/p^2\Z$ be a fiber-free $p$-AP hitting set of size $|H| = 2p+1$. Then there exists a fiber $r \in \F_p$ with $h_r \in \{p-1, p-2\}$. Equivalently, no fiber-free $p$-AP hitting set of size $2p+1$ satisfies $h_x \le p-3$ for all $x \in \F_p$.
+\end{theorem}
+
+To expose the algebraic structure behind single-point pinning, we reformulate the pinning condition as a simultaneous multiplicative covering problem in the unit group $G := (\Z/p^2\Z)^\times$ and derive a Parseval spectral inequality on primitive characters. Here $\widehat{G}$ denotes the group of complex characters of $G$, $1$ denotes the trivial character, a character $\chi \in \widehat{G}$ is \emph{primitive} if its restriction $\chi|_{U_1}$ to $U_1 := 1 + p\Z/p^2\Z$ is nontrivial, $1_S : G \to \{0,1\}$ denotes the indicator function of a subset $S \subseteq G$, $K \cdot W_i^{-1} := \{kw^{-1} : k \in K,\; w \in W_i\}$ is the quotient product set in $G$, and a \emph{transversal} of $G/U_1$ is a subset of $G$ containing one representative from each coset of $U_1$.
+
+\begin{proposition}[Multiplicative covering and Parseval constraint]\label{prop:fourier}
+Let $p$ be an odd prime, let $G := (\Z/p^2\Z)^\times$ with principal-unit subgroup $U_1 := 1 + p\Z/p^2\Z$, and for each $i \in \{0,1,\dots,p-1\}$ define the transversal of $G/U_1$
+\[
+W_i := \{-i, -i+1, \dots, -1, 1, \dots, p-1-i\} \bmod p^2 \subseteq G \qquad (|W_i| = p-1).
+\]
+A subset $K \subseteq G$ meets every $p$-term arithmetic progression of step $D \in G$ containing $0$ if and only if
+\[
+K \cdot W_i^{-1} = G \qquad \text{for all } i \in \{0,1,\dots,p-1\}.
+\]
+Moreover, writing $|K| = p + m$ ($m \ge 0$), $h_x := |K \cap (x + p\Z/p^2\Z)|$, and
+\[
+\mu(\chi) := \frac{1}{p} \sum_{i=0}^{p-1} |\widehat{1_{W_i}}(\chi)|^2
+\qquad \text{for } \chi \in \widehat{G},
+\]
+where $\widehat{f}(\chi) := \sum_{g \in G} f(g)\overline{\chi(g)}$, any such $K$ satisfies
+\[
+\frac{1}{|G|} \sum_{\chi|_{U_1} \neq 1} |\widehat{1_K}(\chi)|^2 \, \mu(\chi)
+\le m^2 (p-1)\!\left(1 - \frac{1}{p}\right),
+\]
+while the total primitive Fourier weight is
+\[
+\frac{1}{|G|} \sum_{\chi|_{U_1} \neq 1} |\widehat{1_K}(\chi)|^2 = |K| - \frac{1}{p}\sum_{x=1}^{p-1} h_x^2.
+\]
+\end{proposition}
+
+Asymptotically, the single-point pinning excess grows faster than every fixed power of $\log p$, even if full nonzero fibers are allowed (provided $K$ still meets every nonzero residue class modulo $p$). The proof is self-contained and independent of Theorem~\ref{thm:pinning}: tracking the moving excess multiplicities (corresponding to the excess counts $e_i(D) = f_i(D) - 1$ in Proposition~\ref{prop:fourier}) across multiple step classes via a \emph{Surplus Token Graph} and extracting a short cycle yields the following quantitative lower bound and its consequences for fiber-free hitting sets.
+
+\begin{theorem}[Growing excess for single-point pinning]\label{thm:pinning_grow}
+Let $p$ be an odd prime, and suppose $K \subseteq (\Z/p^2\Z)^\times$ meets every nonzero residue class modulo $p$ and every $p$-term arithmetic progression of unit step containing $0$. Write $m := |K| - p$. Then $m \ge 0$, and uniformly over all such $K$,
+\[
+m \ge \exp\!\left((1/2 - o(1))\sqrt{\log p\,\log\log p}\right)
+\qquad (p \to \infty).
+\]
+More precisely, for each integer $Q \ge 64$, set
+\[
+L := Q(m+1), \qquad D := \lfloor \log Q \rfloor - 1, \qquad
+g := 2\left\lceil \frac{\log L}{\log(D-1)} \right\rceil + 2.
+\]
+Then
+\begin{equation}\label{eq:finite}
+p \le 1 + L(m+1) + (g-1)(1+2QL)^g.
+\end{equation}
+All logarithms are natural.
+\end{theorem}
+
+For each odd prime $p$, define $M(p)$ as the least possible excess $m = |K| - p$ in Theorem~\ref{thm:pinning_grow} (this minimum exists since $(\Z/p^2\Z)^\times$ is admissible).
+
+\begin{corollary}[Nearly full fiber bound]\label{cor:large}
+Let $p$ be an odd prime, and let $H \subseteq \Z/p^2\Z$ meet every $p$-term arithmetic progression of nonzero step. If a fiber contains exactly $p - s$ points of $H$ with $1 \le s \le p - 1$, then
+\[
+|H| \ge 2p - s + M(p).
+\]
+\end{corollary}
+
+\begin{corollary}[Asymptotic fiber-free bound $2p+2$]\label{cor:all}
+For all sufficiently large primes $p$, every fiber-free $p$-AP hitting set $H \subseteq \Z/p^2\Z$ satisfies
+\[
+|H| \ge 2p + 2.
+\]
+Equivalently, every $p$-AP-free subset $A \subseteq \Z/p^2\Z$ meeting every $p$-coset satisfies $|A| \le (p-1)^2 - 3$.
+\end{corollary}
+
+Finally, we construct fiber-free $p$-AP hitting sets establishing an explicit upper bound for all primes $p \ge 5$ and a greedy construction beating the linear $3p-4$ barrier asymptotically.
+
+\begin{theorem}[Explicit prime-inverse upper bound]\label{thm:upper3p4}
+For every prime $p \ge 7$, there exists an explicit fiber-free $p$-AP hitting set $H \subseteq \Z/p^2\Z$ of size
+\[
+|H| = 3p - 4.
+\]
+For $p = 5$, there exists an explicit fiber-free $5$-AP hitting set $H \subseteq \Z/25\Z$ of size $|H| = 12 = 3p-3$.
+\end{theorem}
+
+\begin{theorem}[Sub-logarithmic sharpening beyond $3p-4$]\label{thm:upper_asymp}
+For every sufficiently large prime $p$, there exists a fiber-free $p$-AP hitting set $H \subseteq \Z/p^2\Z$ of size
+\[
+|H| = 3p - 3 - \left\lfloor \frac{\ln p}{40 \ln\ln p} \right\rfloor.
+\]
+\end{theorem}
+
+\paragraph{Methodological scope.}
+Sections~\ref{sec:fieldsum}--\ref{sec:upper} prove the stated results without computer-assisted search or enumeration. The asymptotic upper bound uses the prime-number estimates of Rosser and Schoenfeld~\cite{RS}. Section~\ref{sec:finite} gives finite certificates at $p=29$ and $p=31$ that can be checked by direct arithmetic.
+
+\section{Idea of the Proof}
+
+Writing elements of $\Z/p^2\Z$ as $x + pz$ with $x \in \{0,\dots,p-1\}$ and $z \in \F_p$, every $p$-term arithmetic progression of step $1 + pv$ starting at $r + pu$ traces a non-vertical line in $AG(2,p) = \F_p^2$, except that wrapping modulo $p$ adds a carry $+1$ to the $p$-digit $z$ on every fiber $x < r$. For odd primes $p$, a single affine plane admits many fiber-free blocking sets of minimum size $2p-1$, whereas the cyclic group $\Z/p^2\Z$ couples all $p$ starting residues $r = 0,1,\dots,p-1$ simultaneously through these carries.
+
+\paragraph{Carry-Shift Field Sum (Theorem~\ref{thm:rigidity}).}
+Suppose $H \subseteq \Z/p^2\Z$ is a fiber-free $p$-AP hitting set of minimum size $2p-1$ for an odd prime $p$. For each starting residue $r$, the hitting condition forces a polynomial $F_r(u,v) \in \F_p[u,v]$ of degree $2p-1$ to vanish identically on $\F_p^2$. Summing $F_r$ over $\F_p^2$ annihilates every monomial except $u^{p-1}v^{p-1}$, extracting a single linear relation among the fiber sums $S_x = \sum_{z \in H_x} z$ and carry shifts $h_x \1_{x < r}$. Advancing $r$ to $r+1$ toggles the carry on exactly one fiber $r$, so consecutive differences isolate $c_r h_r = 0$ in $\F_p$ for $0 \le r \le p-2$, where $c_x := [u^{p-1}v^{p-1}](G(u,v)/(u+xv))$ and $G(u,v) := \prod_j (u+jv)^{h_j}$ is the common leading homogeneous part. We call this combination of carry shifts, consecutive field sums, and formal differentiation the \emph{Carry-Shift Field Sum}: differentiating $G$ with respect to $u$ supplies the missing identity $\sum_x c_x h_x = 0$ because $[u^{p-1}v^{p-1}](\partial_u G) = p\,[u^p v^{p-1}]G = 0$ in $\F_p$. Since $1 \le h_x \le p-1$ makes every $h_x$ invertible modulo $p$, all $c_x$ vanish. Factoring out $u^p - u v^{p-1}$ turns $c_x = 0$ ($x \in \F_p^\times$) into $p-1$ roots of a polynomial of degree at most $p-2$, contradicting $c_0 = q_0 - 1 = 0$.
+
+\paragraph{Carry-intersection stability, pinning, and elimination (Theorems~\ref{thm:stability}--\ref{thm:elim}, Proposition~\ref{prop:fourier}).}
+For a general fiber-free hitting set $H$, a fixed fiber $r$, and a nonzero shift $d \in \F_p^\times$ attaining $k_r$, comparing a progression of step $d + pv$ starting in fiber $r$ with its one-step shift leaves every fiber $x \neq r$ unchanged and replaces $H_r$ by $H_r - d$. After removing the carries, the two resulting subsets of $\F_p^2$ agree outside column $r$, so their intersection $S$ still meets every non-vertical line of $AG(2,p)$ (each non-vertical line crosses column $r$ in a single point) while reducing column $r$ to $H_r \cap (H_r - d)$ of size $k_r$. Applying Lemma~\ref{lem:ag2p}---part~(1) when $k_r \ge 1$, and the one-column punctured bound and equality congruence of part~(2) when $k_r = 0$---gives Theorem~\ref{thm:stability}. If some fiber has size $p-1$, translating its single omitted point to $0$ reduces the problem to single-point pinning by $K = H \setminus p\Z/p^2\Z$. For each step class $d$ and lift $v$, comparing the smallest forward hitting index $a_v$ against the largest wrapped hitting index $b_v$ forces $a_v \le b_v$, and averaging the resulting gap bound over $d \in \F_p^\times$ gives $|K| \ge p+2$ for $p \ge 5$ (Theorem~\ref{thm:pinning}); phrasing the same hitting condition as $K \cdot W_i^{-1} = G$ in $(\Z/p^2\Z)^\times$ produces the Parseval spectral bound (Proposition~\ref{prop:fourier}). Combining Theorems~\ref{thm:stability} and~\ref{thm:pinning} with Wilson's theorem rules out $|H| \le 2p$ for all $p \ge 5$ (Theorem~\ref{thm:gap}) and forces every $p$-coset slice of size $(p-1)^2$ or $(p-1)^2 - 1$ inside a $p$-AP-free subset of $\Z/p^3\Z$ to omit a $p^2$-coset (Corollary~\ref{cor:p3}). At $|H| = 2p+1$ ($p \ge 11$), assuming $h_x \le p-3$ for all $x$ forces $h_x \in \{1,2,3\}$; imposing the punctured equality congruence of Theorem~\ref{thm:stability}(2) at every triple fiber produces a nonzero polynomial $P_V'(X) + P_U(X) \in \F_p[X]$ of degree $u$ with $u+1$ distinct roots, yielding Theorem~\ref{thm:elim}.
+
+\paragraph{Surplus Token Graph and asymptotic $2p+2$ (Theorem~\ref{thm:pinning_grow}, Corollaries~\ref{cor:large}--\ref{cor:all}).}
+In the single-point pinning problem (where $K \subseteq (\Z/p^2\Z)^\times$ meets every nonzero residue class modulo $p$ and every unit-step $p$-AP through $0$), fixing a unit step class $a$ and decreasing the cut $c$ from $t$ to $t-1$ on $[c-p+1, c]$ shifts the single changing class $at \bmod p$ by $+1/t$ in the principal-unit coordinate $v \in \F_p$, moving one of the $m = |K| - p$ excess occurrences (tokens) whenever that fiber is a singleton (tracking the same excess counts $e_i(D) = f_i(D) - 1$ appearing in Proposition~\ref{prop:fourier}). In the nontrivial branch $L(m+1) < p-1$ ($L = Q(m+1)$), for any offset $0 \le b \le p-1-L$ we choose a single step class $d$ sending the entire interval $I = \{b+1,\dots,b+L\}$ to singleton fibers. Then for each $x \in I$, every factorization $x = qt$ with $1 \le q \le Q$ moves the same point $k_x = dx(1+ps_x)$ under step class $a = qd$ from the shared source coordinate $s_x$ to $s_x + q/x$. Linking consecutive moves of each token produces a multigraph on $I$---which we call the \emph{Surplus Token Graph}---with enough edges to retain a subgraph of minimum degree at least $D \ge 3$ and hence a short cycle of length at most $g$. Telescoping $s_y - s_x = q/x$ around this cycle yields a nontrivial sparse reciprocal relation $\sum_{i=1}^L a_i/(b+i) = 0$ in $\F_p$; since each coefficient vector fits at most $g-1$ offsets $b$, counting offsets forces~\eqref{eq:finite}, whose inversion shows that $m$ grows faster than every fixed power of $\log p$ (Theorem~\ref{thm:pinning_grow}). Combining this growth with Theorem~\ref{thm:gap} and Theorem~\ref{thm:elim} rules out size $2p+1$ for all sufficiently large primes (Corollaries~\ref{cor:large} and~\ref{cor:all}).
+
+\paragraph{Upper-bound constructions (Theorems~\ref{thm:upper3p4}--\ref{thm:upper_asymp}).}
+In the single-omission construction at $p \ge 7$ (Theorem~\ref{thm:upper3p4}), omitting only $0$ in fiber $0$ and $1$ in fiber $1$ forces any avoiding unit-step progression $P$---after reversing $P$ if necessary---to contain $0$ before $1$ at some separation $t \in \{1,\dots,p-1\}$. Placing prime inverses $q^{-1} \bmod p^2$ in distinct fibers handles all $2 \le t \le p-1$, while two dedicated points ($x_4$ and $-1 \bmod p^2$) handle $t = 1$, giving size $3p-4$ (with an explicit variant of size $12$ at $p=5$). In the multi-omission construction for large $p$ (Theorem~\ref{thm:upper_asymp}), we omit $0$ in fiber $0$ and $s$ points $1 + pa_j$ in fiber $1$, so each placed lift depends on the omitted point $1 + pa_j$: $2s$ reserved fibers cover all small steps $1 \le t \le \lfloor p/(2s+1)\rfloor$, while a greedy assignment over primes $q > Y$ and $Y$-smooth integers---shown collision-free by Rankin's trick and Rosser--Schoenfeld bounds---covers the remaining steps and shaves $\lfloor \frac{\ln p}{40\ln\ln p}\rfloor$ off $3p-3$.
+
+\section{Field-Sum Preliminaries and Exact Rigidity}\label{sec:fieldsum}
+
+We begin with a self-contained proof of the affine blocking lower bound of Jamison~\cite{J} and Brouwer--Schrijver~\cite{BS} for $AG(2,p)$, together with a necessary congruence in the equality case for one-column punctured sets, using the finite-field summation identity that underpins our entire algebraic framework.
+
+\begin{lemma}[Affine blocking bound and punctured equality in $AG(2,p)$]\label{lem:ag2p}
+Let $p$ be a prime, and let $S \subseteq \F_p^2$ meet every non-vertical line $L_{u,v} := \{(x, u+xv) : x \in \F_p\}$ ($u,v \in \F_p$). Write $S_x := \{z \in \F_p : (x,z) \in S\}$ and $s_x := |S_x|$.
+\begin{enumerate}
+\item If $s_x \ge 1$ for every $x \in \F_p$, then $|S| \ge 2p-1$.
+\item If $s_r = 0$ for some $r \in \F_p$ and $s_x \ge 1$ for every $x \neq r$, then $|S| \ge 2p-2$. Moreover, equality $|S| = 2p-2$ forces
+\[
+\prod_{x \neq r} (x - r)^{s_x - 1} \equiv 1 \pmod p.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall that for any integer $k \ge 0$, the power sum $\sum_{t \in \F_p} t^k$ equals $-1$ in $\F_p$ if $k > 0$ and $(p-1) \mid k$, and equals $0$ otherwise (taking $0^0 = 1$, so $\sum_{t \in \F_p} 1 = p = 0$ in $\F_p$). Consequently, for any polynomial $F(u,v) \in \F_p[u,v]$ of total degree at most $2p-1$, every monomial $u^a v^b$ with $\sum_{u,v \in \F_p} u^a v^b \neq 0$ must have $a > 0$, $b > 0$, and $(p-1) \mid a, b$. Since $3(p-1) > 2p-1$ for every prime $p \ge 3$ and $3(2-1) > 2(2)-2$ for $p = 2$, the unique monomial of total degree at most $2p-2$ (and for $p \ge 3$, of total degree at most $2p-1$) with nonzero sum over $\F_p^2$ is $u^{p-1}v^{p-1}$, whose sum is $(-1)(-1) = 1$. Hence for every polynomial $F \in \F_p[u,v]$ of total degree at most $2p-2$ (or at most $2p-1$ if $p \ge 3$),
+\begin{equation}\label{eq:fieldsum}
+\sum_{u,v \in \F_p} F(u,v) = [u^{p-1}v^{p-1}]\, F(u,v) \quad \text{in } \F_p.
+\end{equation}
+
+For part (1), suppose for contradiction that $m := |S| \le 2p-2$ with $s_x \ge 1$ for all $x \in \F_p$. Since $S$ meets every non-vertical line $L_{u,v}$, the polynomial
+\[
+F(u,v) := u^{2p-2-m} \prod_{x \in \F_p} \prod_{z \in S_x} (u + xv - z) \in \F_p[u,v]
+\]
+vanishes on all of $\F_p^2$ and has total degree $2p-2$. Because $\prod_{x \in \F_p}(u + xv) = u^p - uv^{p-1}$ in $\F_p[u,v]$ and $s_x \ge 1$ for all $x$, the homogeneous part of $F$ of degree $2p-2$ factors as $(u^p - uv^{p-1}) R(u,v)$, where
+\[
+R(u,v) := u^{2p-2-m} \prod_{x \in \F_p} (u + xv)^{s_x - 1}
+\]
+is homogeneous of degree $p-2$ with $[u^{p-2}]R = 1$. In $(u^p - uv^{p-1})R(u,v)$, the term $u^p R$ has $u$-degree at least $p$, while $-uv^{p-1}R$ contributes $-([u^{p-2}]R)u^{p-1}v^{p-1} = -u^{p-1}v^{p-1}$. By~\eqref{eq:fieldsum}, $0 = \sum_{u,v \in \F_p} F(u,v) = -1$ in $\F_p$, a contradiction.
+
+For part (2), adding the point $(r,0)$ yields a set of size $|S|+1$ meeting every non-vertical line with all columns nonempty, so part (1) gives $|S| + 1 \ge 2p-1$, i.e., $|S| \ge 2p-2$. Now suppose $|S| = 2p-2$ and define
+\[
+F_S(u,v) := \prod_{x \neq r} \prod_{z \in S_x} \big(u + (x-r)v - z\big) \in \F_p[u,v].
+\]
+Since $(u,v) \mapsto (u-rv, v)$ permutes $\F_p^2$ and $(u-rv) + xv = u + (x-r)v$, the polynomial $F_S$ vanishes on all of $\F_p^2$ and has total degree $2p-2$. Its homogeneous part of degree $2p-2$ is
+\[
+\prod_{x \neq r} \big(u + (x-r)v\big)^{s_x} = (u^{p-1} - v^{p-1}) \widetilde{R}(u,v),
+\]
+where we used $\prod_{y \in \F_p^\times}(u+yv) = (u^p - uv^{p-1})/u = u^{p-1} - v^{p-1}$ and set $\widetilde{R}(u,v) := \prod_{x \neq r}(u + (x-r)v)^{s_x - 1}$, which is homogeneous of degree $(2p-2)-(p-1) = p-1$ with $[u^{p-1}]\widetilde{R} = 1$ and $[v^{p-1}]\widetilde{R} = \prod_{x \neq r}(x-r)^{s_x - 1}$. Applying~\eqref{eq:fieldsum} gives
+\[
+0 = [u^{p-1}v^{p-1}]\big((u^{p-1} - v^{p-1})\widetilde{R}(u,v)\big) = [v^{p-1}]\widetilde{R} - [u^{p-1}]\widetilde{R} = \prod_{x \neq r}(x-r)^{s_x - 1} - 1
+\]
+in $\F_p$, as claimed.
+\end{proof}
+
+We now prove Theorem~\ref{thm:rigidity} via the \emph{Carry-Shift Field Sum}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+For $p = 2$, we have $(p-1)^2 = 1$. Every singleton $\{a\} \subset \Z/4\Z$ avoids all $2$-term progressions of nonzero step (which have two distinct elements), omits the unique coset $(a+1) + 2\Z/4\Z$, and has size $1 = p-1$ in $a + 2\Z/4\Z$, yielding $4 = 2^2 = p^p$ sets.
+
+Assume henceforth that $p$ is an odd prime. Let $H := (\Z/p^2\Z)\setminus A$, so $|H| = p^2 - (p-1)^2 = 2p-1$ and $H$ is a $p$-AP hitting set. Every coset $x + p\Z/p^2\Z$ is a $p$-AP of step $p$, so $h_x \ge 1$ for all $x \in \{0,\dots,p-1\}$.
+
+\emph{Sufficiency and counting.} If $h_r = p$ for some $r$, then $\sum_{x \neq r} h_x = (2p-1)-p = p-1$ with $h_x \ge 1$ forces $h_x = 1$ for every $x \neq r$, so $r$ is unique. Conversely, any such $H$ meets every $p$-AP of step divisible by $p$ (since $h_x \ge 1$ for all $x$) and every $p$-AP of step coprime to $p$ (which visits every residue modulo $p$, hence visits $r + p\Z/p^2\Z \subseteq H$). Choosing $r \in \{0,\dots,p-1\}$ in $p$ ways and one element in each of the $p-1$ fibers $H_x$ ($x \neq r$) in $p^{p-1}$ ways gives $p \cdot p^{p-1} = p^p$ sets.
+
+\emph{Carry-shifted vanishing polynomials.} Suppose for contradiction that $H$ is fiber-free, i.e., $1 \le h_x \le p-1$ for every $x \in \{0,1,\dots,p-1\}$. Fix $r \in \{0,1,\dots,p-1\}$. For each $(u,v) \in \F_p^2$, consider the $p$-term arithmetic progression starting at $r + pu$ with step $1 + pv$:
+\[
+a_m := (r + pu) + m(1 + pv) \equiv (r + m) + p(u + mv) \pmod{p^2}, \qquad m = 0,1,\dots,p-1.
+\]
+For each residue $x \in \{0,1,\dots,p-1\}$, the unique index $m \in \{0,\dots,p-1\}$ with $r + m \equiv x \pmod p$ is $m = x - r$ when $x \ge r$ (giving $r + m = x$) and $m = p + x - r$ when $x < r$ (giving $r + m = x + p$). Reducing modulo $p^2$ (using $p^2 v \equiv 0 \pmod{p^2}$), the term in fiber $x$ is
+\[
+x + p\big((u - rv) + xv + \1_{x < r}\big) \pmod{p^2},
+\]
+where $\1_{x < r} \in \{0,1\} \subset \F_p$ compares the integers $x, r \in \{0,\dots,p-1\}$. Setting $u' := u - rv \in \F_p$, the pair $(u',v)$ ranges bijectively over $\F_p^2$ as $(u,v)$ ranges over $\F_p^2$. Because $H$ meets every such progression, for each $r \in \{0,1,\dots,p-1\}$ the polynomial
+\[
+F_r(u,v) := \prod_{x=0}^{p-1} \prod_{z \in H_x} (u + xv - z + \1_{x < r}) \in \F_p[u,v]
+\]
+vanishes on all of $\F_p^2$.
+
+\emph{Field sum and degree extraction.} Since $\deg(F_r) = |H| = 2p-1$ and $p$ is odd, identity~\eqref{eq:fieldsum} gives
+\[
+0 = \sum_{u,v \in \F_p} F_r(u,v) = [u^{p-1}v^{p-1}]\, F_r(u,v) \qquad \text{for every } r \in \{0,1,\dots,p-1\}.
+\]
+Put $G(u,v) := \prod_{j=0}^{p-1} (u + jv)^{h_j}$ (homogeneous of degree $2p-1$) and $S_x := \sum_{z \in H_x} z \in \F_p$. Writing each linear factor of $F_r$ as $(u + xv) - (z - \1_{x < r})$, the homogeneous component of $F_r(u,v)$ of degree $2p-2$ is
+\[
+-\sum_{x=0}^{p-1} \sum_{z \in H_x} (z - \1_{x < r}) \frac{G(u,v)}{u + xv}
+= -\sum_{x=0}^{p-1} (S_x - h_x \1_{x < r}) \frac{G(u,v)}{u + xv},
+\]
+where each quotient $G(u,v)/(u+xv)$ is a polynomial in $\F_p[u,v]$ because $h_x \ge 1$. Defining $c_x := [u^{p-1}v^{p-1}]\big(G(u,v)/(u+xv)\big) \in \F_p$, we obtain
+\[
+\sum_{x=0}^{p-1} c_x (S_x - h_x \1_{x < r}) = 0 \quad \text{in } \F_p \qquad (r = 0,1,\dots,p-1).
+\]
+
+\emph{Differences and derivative identity.} Subtracting the $r$-th equation from the $(r+1)$-st equation for $r = 0,1,\dots,p-2$ gives $c_r h_r = 0$ in $\F_p$ for $0 \le r \le p-2$. On the other hand, by the formal product rule in $\F_p[u,v]$,
+\[
+\sum_{x=0}^{p-1} h_x \frac{G(u,v)}{u + xv} = \frac{\partial G}{\partial u}(u,v).
+\]
+Since $[u^{p-1}v^{p-1}](\partial G / \partial u) = p \cdot [u^p v^{p-1}]G = 0$ in $\F_p$, we have $\sum_{x=0}^{p-1} c_x h_x = 0$, whence $c_{p-1} h_{p-1} = -\sum_{r=0}^{p-2} c_r h_r = 0$ as well. Because $1 \le h_x \le p-1$ implies $h_x \not\equiv 0 \pmod p$, we conclude that $c_x = 0$ in $\F_p$ for every $x \in \F_p$.
+
+\emph{Contradiction.} Since $h_j \ge 1$ for all $j$ and $\prod_{j=0}^{p-1}(u + jv) = u^p - uv^{p-1}$ in $\F_p[u,v]$, we may factor
+\[
+G(u,v) = (u^p - uv^{p-1}) Q(u,v), \qquad Q(u,v) := \prod_{j=0}^{p-1} (u + jv)^{h_j - 1} = \sum_{k=0}^{p-1} q_k u^k v^{p-1-k},
+\]
+where $Q$ is homogeneous of degree $p-1$ and $q_{p-1} = [u^{p-1}]Q = 1$.
+\begin{itemize}
+\item For $x = 0$: $(u^p - uv^{p-1})/u = u^{p-1} - v^{p-1}$, so
+\[
+c_0 = [u^{p-1}v^{p-1}]\big((u^{p-1} - v^{p-1}) Q(u,v)\big) = q_0 - q_{p-1} = q_0 - 1.
+\]
+\item For $x \in \F_p^\times$: because $p-2$ is odd and $x^{p-1} = 1$ in $\F_p$,
+\[
+(u + xv) \sum_{j=0}^{p-2} (-x)^j u^{p-1-j} v^j = u^p + (-1)^{p-2} x^{p-1} u v^{p-1} = u^p - u v^{p-1}.
+\]
+Hence $(u^p - uv^{p-1})/(u + xv) = \sum_{j=0}^{p-2} (-x)^j u^{p-1-j} v^j$, and extracting $[u^{p-1}v^{p-1}]$ yields
+\[
+c_x = [u^{p-1}v^{p-1}]\!\left(\sum_{j=0}^{p-2} (-x)^j u^{p-1-j} v^j \cdot \sum_{k=0}^{p-1} q_k u^k v^{p-1-k}\right) = \sum_{j=0}^{p-2} q_j (-x)^j.
+\]
+\end{itemize}
+Thus the polynomial $P(X) := \sum_{j=0}^{p-2} q_j (-X)^j \in \F_p[X]$ of degree at most $p-2$ vanishes at all $p-1$ nonzero elements $x \in \F_p^\times$, forcing $q_0 = q_1 = \cdots = q_{p-2} = 0$. In particular $q_0 = 0$, contradicting $c_0 = q_0 - 1 = 0$ in $\F_p$.
+\end{proof}
+
+\section{Carry-Intersection Stability and Single-Point Pinning}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stability}]
+Fix $r \in \{0,1,\dots,p-1\}$. Since every ordered pair of distinct elements $(z_1, z_2) \in H_r^2$ determines a unique shift $d = z_2 - z_1 \in \F_p^\times$ with $z_1 \in H_r \cap (H_r - d)$, we have $\sum_{d \in \F_p^\times} |H_r \cap (H_r - d)| = h_r(h_r - 1)$, whence $k_r \le \lfloor h_r(h_r-1)/(p-1)\rfloor$. Choose $d \in \{1,\dots,p-1\}$ attaining $|H_r \cap (H_r - d)| = k_r$.
+
+For each $(u,v) \in \F_p^2$, consider the $p$-term progression $P(u,v)$ with start $a_0 := r + pu$ and step $D := d + pv$:
+\[
+a_m := a_0 + mD \equiv (r + md) + p(u + mv) \pmod{p^2}, \qquad m = 0,1,\dots,p-1.
+\]
+For each residue $x \in \{0,1,\dots,p-1\}$, let $m_d(x) \in \{0,1,\dots,p-1\}$ be the unique integer satisfying $r + m_d(x) d \equiv x \pmod p$, and define the carry $c_{r,d}(x) := \lfloor (r + m_d(x)d)/p \rfloor \bmod p \in \F_p$, so that $r + m_d(x)d \equiv x + pc_{r,d}(x) \pmod{p^2}$. Note that $m_d(r) = 0$ and $0 \le r < p$, so $c_{r,d}(r) = 0$. Setting $v' := d^{-1}v \in \F_p$ and $u' := u - rv' \in \F_p$, we have $m_d(x) \equiv d^{-1}(x-r) \pmod p$ and thus $u + m_d(x)v \equiv u' + xv' \pmod p$. As $(u,v)$ ranges over $\F_p^2$, $(u',v')$ ranges bijectively over $\F_p^2$, and the term of $P(u,v)$ in fiber $x$ is
+\[
+x + p\big(u' + xv' + c_{r,d}(x)\big) \pmod{p^2}.
+\]
+Because $H$ meets every $P(u,v)$, the carry-unshifted set
+\[
+B := \big\{(x,\, z - c_{r,d}(x)) : x \in \F_p,\; z \in H_x\big\} \subseteq \F_p^2
+\]
+meets every non-vertical line $L_{u',v'} = \{(x, u' + xv') : x \in \F_p\}$ of $AG(2,p)$.
+
+Now consider the shifted $p$-AP $P'(u,v) := \{a_1, a_2, \dots, a_{p-1}, a_p\}$ of the same step $D$. For every $x \neq r$, we have $m_d(x) \in \{1,\dots,p-1\}$, so $P'(u,v)$ contains the identical element of $\Z/p^2\Z$ in fiber $x$ as $P(u,v)$. In fiber $r$, $P'(u,v)$ replaces $a_0$ by $a_p = a_0 + pD \equiv r + p(u + d) = r + p(u' + rv' + d) \pmod{p^2}$, which lies in $H$ if and only if $u' + rv' \in H_r - d$. Therefore the set
+\[
+B' := \big(B \setminus (\{r\} \times H_r)\big) \cup \big(\{r\} \times (H_r - d)\big) \subseteq \F_p^2
+\]
+also meets every non-vertical line of $AG(2,p)$.
+
+Form the intersection $S := B \cap B'$. We claim that $S$ still meets every non-vertical line $L$ of $AG(2,p)$. Indeed, if $L$ meets $B$ in some column $x \neq r$, then $L$ meets $S$ because $B$ and $B'$ agree outside column $r$. Otherwise $L$ misses both $B$ and $B'$ outside column $r$, so $L$ must meet both $B$ and $B'$ in column $r$; since $L$ is non-vertical, it meets column $r$ in a unique point $(r,z)$, which therefore lies in $B \cap B' = S$. Notice that $S_r = H_r \cap (H_r - d)$ has size $k_r$, while $|S_x| = h_x \ge 1$ for all $x \neq r$, giving $|S| = |H| - h_r + k_r$.
+
+\begin{itemize}
+\item If $k_r \ge 1$, then $|S_x| \ge 1$ for all $x \in \F_p$. Lemma~\ref{lem:ag2p}(1) yields $|S| \ge 2p-1$, hence
+\[
+|H| \ge 2p - 1 + h_r - k_r \ge 2p - 1 + h_r - \left\lfloor \frac{h_r(h_r-1)}{p-1} \right\rfloor = 2p - 1 + \left\lceil \frac{h_r(p-h_r)}{p-1} \right\rceil.
+\]
+\item If $k_r = 0$, then $|S_r| = 0$ and $|S_x| = h_x \ge 1$ for all $x \neq r$. Lemma~\ref{lem:ag2p}(2) yields $|S| \ge 2p-2$, hence $|H| \ge 2p - 2 + h_r$, with equality forcing $\prod_{x \neq r}(x-r)^{h_x-1} \equiv 1 \pmod p$.
+\end{itemize}
+For the final assertion, if $h_r \in [t, p-t]$ ($0 < t \le p/2$), then $h_r \ge \lceil t \rceil$ gives $|H| \ge 2p - 2 + \lceil t \rceil = 2p - 1 + (\lceil t \rceil - 1)$ when $k_r = 0$, while concavity of $h \mapsto h(p-h)$ on $[t, p-t]$ gives $h_r(p-h_r) \ge t(p-t)$ when $k_r \ge 1$. Taking $t = p/4$, we have $2p - 1 + \lceil \frac{3p^2}{16(p-1)} \rceil \ge \frac{35}{16}p - 1$ for all odd $p$, while $2p - 2 + \lceil p/4 \rceil \ge \frac{36}{16}p - 2 \ge \frac{35}{16}p - 1$ for all $p \ge 16$ and directly at $p = 13$ ($2(13) - 2 + 4 = 28 > 27.4375 = \frac{35}{16}(13) - 1$), and $2p - 2 + \lceil p/4 \rceil \ge \frac{35}{16}p - 2$ for every odd prime $p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pinning}]
+Write $K_x := \{z \in \F_p : x + pz \in K\}$ for $x \in \{1,\dots,p-1\}$, so $|K_x| = h_x \in \{1,\dots,p-1\}$. Fix any $d \in \{1,\dots,p-1\}$. For each $x \in \{1,\dots,p-1\}$, let $m_d(x) \in \{1,\dots,p-1\}$ be the unique integer with $m_d(x)d \equiv x \pmod p$, and put $c_d(x) := \lfloor m_d(x)d/p\rfloor \bmod p \in \F_p$, so that $m_d(x)d \equiv x + pc_d(x) \pmod{p^2}$. Set $K_x^{(d)} := K_x - c_d(x) \subseteq \F_p$.
+
+For each $v \in \F_p$, define the unit step $D_v := d + p(dv) \pmod{p^2} \in (\Z/p^2\Z)^\times$, and consider the $p$ progressions
+\[
+P_i(v,d) := \{(m - i)D_v : 0 \le m \le p-1\} \qquad (0 \le i \le p-1),
+\]
+each containing $0$ (at $m = i$). For each $x \in \{1,\dots,p-1\}$:
+\begin{itemize}
+\item If $m_d(x) \le p-1-i$, then $m - i = m_d(x)$ occurs in $P_i(v,d)$ and yields the element $m_d(x)D_v \equiv x + p(c_d(x) + xv) \pmod{p^2}$, which lies in $K$ if and only if $xv \in K_x^{(d)}$.
+\item If $m_d(x) \ge p-i$, then $m - i = m_d(x) - p$ occurs in $P_i(v,d)$ and yields $(m_d(x)-p)D_v \equiv x + p(c_d(x) + xv - d) \pmod{p^2}$, which lies in $K$ if and only if $xv - d \in K_x^{(d)}$.
+\end{itemize}
+For each $v \in \F_p$, set
+\[
+A_v := \{m_d(x) : x \in \F_p^\times,\; xv \in K_x^{(d)}\},
+\qquad
+B_v := \{m_d(x) : x \in \F_p^\times,\; xv - d \in K_x^{(d)}\}.
+\]
+Because $0 \notin K$ and $P_0(v,d)$ and $P_{p-1}(v,d)$ must meet $K$, both $A_v$ and $B_v$ are nonempty for every $v \in \F_p$. Define $a_v := \min A_v$ and $b_v := \max B_v$. For each pair $(x,z)$ with $x \in \F_p^\times$ and $z \in K_x^{(d)}$, the equation $xv = z$ has a unique solution $v = x^{-1}z \in \F_p$ (contributing one incidence $(x,z) \mapsto (v, m_d(x))$ to $A_v$), and the equation $xv - d = z$ has a unique solution $v = x^{-1}(z+d) \in \F_p$ (contributing one incidence $(x,z) \mapsto (v, m_d(x))$ to $B_v$). Since distinct $x \in \F_p^\times$ give distinct values $m_d(x)$, we have
+\[
+\sum_{v \in \F_p} |A_v| = \sum_{v \in \F_p} |B_v| = |K|
+\qquad\text{and}\qquad
+\sum_{v \in \F_p} \sum_{a \in A_v} a = \sum_{x=1}^{p-1} h_x m_d(x) = \sum_{v \in \F_p} \sum_{b \in B_v} b.
+\]
+In particular, $|A_v| \ge 1$ for all $p$ values of $v \in \F_p$ forces $|K| \ge p$; write $|K| = p + m$ with $m \ge 0$.
+
+\emph{Step 1: Ordering $a_v \le b_v$.} If $a_v > b_v$ for some $v \in \F_p$, then $2 \le a_v \le p-1$ and $i := p - a_v \in \{1,\dots,p-2\}$. For every $x \in \F_p^\times$ with $m_d(x) \le p-1-i = a_v - 1$, minimality of $a_v$ gives $m_d(x) \notin A_v$; for every $x$ with $m_d(x) \ge p-i = a_v > b_v$, maximality of $b_v$ gives $m_d(x) \notin B_v$. Thus $P_i(v,d)$ misses $K$, a contradiction. Hence $a_v \le b_v$ for every $v \in \F_p$.
+
+\emph{Step 2: Lower bound on $\sum_v (b_v - a_v)$.} If $a_v = b_v = m_d(x)$, then $m_d(x) \in A_v \cap B_v$, so $xv \in K_x^{(d)} \cap (K_x^{(d)} + d)$. Since $v \mapsto xv$ is a bijection on $\F_p$ for each $x \in \F_p^\times$, the number of $v \in \F_p$ with $a_v = b_v$ is at most
+\[
+\sum_{v \in \F_p} |A_v \cap B_v|
+= \sum_{x=1}^{p-1} |K_x^{(d)} \cap (K_x^{(d)} + d)|
+= \sum_{x=1}^{p-1} |K_x \cap (K_x - d)|
+=: N_d(K).
+\]
+Since $b_v - a_v \ge 1$ whenever $a_v < b_v$, it follows that $\sum_{v \in \F_p} (b_v - a_v) \ge p - N_d(K)$.
+
+\emph{Step 3: Upper bound on $\sum_v (b_v - a_v)$.} Writing $a_v = \sum_{a \in A_v} a - \sum_{a \in A_v \setminus \{a_v\}} a$ and $b_v = \sum_{b \in B_v} b - \sum_{b \in B_v \setminus \{b_v\}} b$, the equality of total sums gives
+\[
+\sum_{v \in \F_p} (b_v - a_v)
+= \sum_{v \in \F_p} \sum_{a \in A_v \setminus \{a_v\}} a
+- \sum_{v \in \F_p} \sum_{b \in B_v \setminus \{b_v\}} b.
+\]
+Both double sums have $\sum_{v \in \F_p} (|A_v| - 1) = \sum_{v \in \F_p}(|B_v| - 1) = m$ terms, each lying in $\{1,\dots,p-1\}$. Bounding the first sum above by $m(p-1)$ and the second below by $m \cdot 1$ yields $\sum_{v \in \F_p} (b_v - a_v) \le m(p-2)$.
+
+\emph{Step 4: Averaging over $d$.} Combining Steps~2 and~3 gives $p - N_d(K) \le m(p-2)$ for every $d \in \F_p^\times$. Averaging over all $p-1$ values of $d$ yields
+\[
+p - \frac{1}{p-1}\sum_{x=1}^{p-1} h_x(h_x - 1) \le m(p-2).
+\]
+\begin{itemize}
+\item If $m = 0$ ($|K| = p$), then $\sum_{x=1}^{p-1} (h_x - 1) = 1$ with $h_x \ge 1$, so one fiber has $h_x = 2$ and the rest have $1$, giving $\sum_{x=1}^{p-1} h_x(h_x - 1) = 2$ and $p \le \frac{2}{p-1}$, impossible.
+\item If $m = 1$ ($|K| = p+1$), then $\sum_{x=1}^{p-1}(h_x - 1) = 2$ with $h_x \ge 1$, so either one fiber has $h_x = 3$ or two fibers have $h_x = 2$, giving $\sum_{x=1}^{p-1} h_x(h_x - 1) \le 6$. Hence
+\[
+p - \frac{6}{p-1} \le p - 2 \implies 2 \le \frac{6}{p-1} \implies p \le 4,
+\]
+contradicting $p \ge 5$.
+\end{itemize}
+Therefore $m \ge 2$, i.e., $|K| \ge p+2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap} and Corollary~\ref{cor:p3}]
+For $p = 3$, as already observed in the proof of Proposition~2.7 of~\cite[p.~122]{HH} (where three $3$-APs through any two elements in distinct residue classes modulo $3$ cover the remaining residue class), let $A \subseteq \Z/9\Z$ meet all three residue classes modulo $3$, and choose $c_x \in A$ with $c_x \equiv x \pmod 3$ ($x = 0,1,2$). Write $c_1 - c_0 \equiv 1 + 3u \pmod 9$ and $c_2 - c_0 \equiv 2 + 3v \pmod 9$ with $u,v \in \{0,1,2\}$. Then modulo $9$:
+\begin{itemize}
+\item if $u + v \equiv 0 \pmod 3$, $2(c_1 - c_0) - (c_2 - c_0) \equiv 3(2u - v) \equiv -3(u+v) \equiv 0$, so $(c_0, c_1, c_2)$ is a $3$-AP;
+\item if $u + v \equiv 1 \pmod 3$, $2(c_2 - c_0) - (c_1 - c_0) \equiv 3(1 + 2v - u) \equiv 3(1 - u - v) \equiv 0$, so $(c_0, c_2, c_1)$ is a $3$-AP;
+\item if $u + v \equiv 2 \pmod 3$, $(c_1 - c_0) + (c_2 - c_0) \equiv 3(1 + u + v) \equiv 0$, so $(c_1, c_0, c_2)$ is a $3$-AP.
+\end{itemize}
+In every case $A$ contains a $3$-AP of nonzero step, so no fiber-free $3$-AP hitting set exists in $\Z/9\Z$.
+
+Now let $p \ge 5$ be prime, and suppose for contradiction that $H \subseteq \Z/p^2\Z$ is fiber-free with $|H| \le 2p$.
+\begin{enumerate}
+\item Suppose some fiber $r$ satisfies $3 \le h_r \le p-2$. If $k_r = 0$, Theorem~\ref{thm:stability}(2) gives $|H| \ge 2p - 2 + h_r \ge 2p+1$, a contradiction. If $k_r \ge 1$, then since $h \mapsto h(p-h)$ is concave on $[3, p-2]$ and $2(p-2) \le 3(p-3)$ for $p \ge 5$, we have
+\[
+\frac{h_r(p - h_r)}{p - 1} \ge \frac{2(p-2)}{p-1} = 1 + \frac{p-3}{p-1} > 1,
+\]
+so $\lceil h_r(p-h_r)/(p-1)\rceil \ge 2$ and Theorem~\ref{thm:stability}(1) again gives $|H| \ge 2p+1$, a contradiction.
+\item Thus $h_r \in \{1, 2, p-1\}$ for every $r \in \F_p$.
+\begin{itemize}
+\item At most one fiber can have $h_r = p-1$, since two such fibers would force $|H| \ge 2(p-1) + (p-2) = 3p-4 > 2p$ for $p \ge 5$.
+\item If exactly one fiber $r$ has $h_r = p-1$, translate $H$ in $\Z/p^2\Z$ so that the unique element of $(r + p\Z/p^2\Z)\setminus H$ moves to $0$. Translation preserves $p$-AP hitting and fiber sizes, so $K := H \setminus p\Z/p^2\Z$ meets every unit-step $p$-AP containing $0$, has $1 \le h_x \le p-1$ for all $x \neq 0$, and has size $|K| = |H| - (p-1) \le p+1$, contradicting Theorem~\ref{thm:pinning}.
+\item If no fiber has $h_r = p-1$, then $h_r \in \{1,2\}$ for every $r \in \F_p$. By Theorem~\ref{thm:rigidity} (or Lemma~\ref{lem:ag2p}(1)), $|H| \ge 2p-1 > p$, so some fiber $r$ has $h_r = 2$. Since $h_r(h_r-1) = 2 < p-1$ for $p \ge 5$, we have $k_r = 0$, so Theorem~\ref{thm:stability}(2) yields $|H| \ge 2p - 2 + 2 = 2p$. Hence $|H| = 2p$, forcing $h_x = 2$ for every $x \in \F_p$. Applying the equality condition of Theorem~\ref{thm:stability}(2) at $r = 0$ gives
+\[
+1 \equiv \prod_{x=1}^{p-1} x^{2-1} = (p-1)! \equiv -1 \pmod p
+\]
+by Wilson's theorem, contradicting $p \ge 5$.
+\end{itemize}
+\end{enumerate}
+Thus $|H| \ge 2p+1$, proving Theorem~\ref{thm:gap}.
+
+For Corollary~\ref{cor:p3}, the case $p = 2$ is immediate since $(2-1)^2 = 1$ and any subset of a $2$-coset in $\Z/8\Z$ of size $0$ or $1$ omits a $4$-coset. For any odd prime $p$, fix $c \in \{0,\dots,p-1\}$. The bijection $\varphi_c : \Z/p^2\Z \to c + p\Z/p^3\Z$, $\varphi_c(y) := c + py$, sends every $p$-AP of nonzero step $D \in (\Z/p^2\Z)\setminus\{0\}$ to a $p$-AP of nonzero step $pD \in (\Z/p^3\Z)\setminus\{0\}$. Hence $\widetilde{A}_c := \varphi_c^{-1}(A_c)$ is $p$-AP-free in $\Z/p^2\Z$, so its complement $\widetilde{H}_c := (\Z/p^2\Z)\setminus \widetilde{A}_c$ is a $p$-AP hitting set of size $p^2 - |A_c| \in \{2p-1, 2p\}$. By Theorem~\ref{thm:gap}, $\widetilde{H}_c$ cannot be fiber-free, so $\widetilde{H}_c$ contains some full $p$-coset $r_c + p\Z/p^2\Z$, meaning $A_c$ omits $\varphi_c(r_c + p\Z/p^2\Z) = c + pr_c + p^2\Z/p^3\Z$.
+\end{proof}
+
+\section{Polynomial-Derivative Elimination and Multiplicative Pinning Spectrum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:elim}]
+Let $p \ge 11$ be prime, and suppose for contradiction that $H \subseteq \Z/p^2\Z$ is a fiber-free $p$-AP hitting set of size $|H| = 2p+1$ with $1 \le h_x \le p-3$ for every $x \in \F_p$.
+
+\emph{Step 1: Reduction to $h_x \in \{1,2,3\}$.} Suppose some $r \in \F_p$ satisfies $4 \le h_r \le p-3$. If $k_r = 0$, Theorem~\ref{thm:stability}(2) gives $|H| \ge 2p - 2 + h_r \ge 2p+2$, a contradiction. If $k_r \ge 1$, then on $[4, p-3]$ the concave function $h(p-h)$ attains its minimum at $h = p-3$ (since $4(p-4) - 3(p-3) = p - 7 > 0$ for $p \ge 11$). Hence
+\[
+\frac{h_r(p - h_r)}{p - 1} \ge \frac{3(p-3)}{p-1} = 3 - \frac{6}{p-1} > 2 \qquad (p \ge 11),
+\]
+so $\lceil h_r(p-h_r)/(p-1) \rceil \ge 3$ and Theorem~\ref{thm:stability}(1) again gives $|H| \ge 2p+2$, a contradiction. Thus $h_x \in \{1,2,3\}$ for every $x \in \F_p$.
+
+\emph{Step 2: Polynomial-derivative contradiction.} Define the disjoint sets
+\[
+U := \{x \in \F_p : h_x = 1\}, \qquad V := \{x \in \F_p : h_x = 3\}, \qquad u := |U|, \quad v := |V|.
+\]
+Since $h_x = 2$ on $\F_p \setminus (U \cup V)$, we have
+\[
+2p + 1 = |H| = \sum_{x \in \F_p} h_x = 2p - u + v \implies v = u + 1.
+\]
+Moreover, $u + v = 2u + 1 \le p$, so $0 \le u \le (p-1)/2$.
+
+For every $r \in V$, we have $h_r = 3$, hence $h_r(h_r - 1) = 6 < p - 1$ (since $p \ge 11$), which forces $k_r \le \lfloor 6/(p-1)\rfloor = 0$. Therefore $|H| = 2p + 1 = 2p - 2 + h_r$ attains equality in Theorem~\ref{thm:stability}(2) at every $r \in V$, yielding
+\[
+1 \equiv \prod_{x \neq r} (x - r)^{h_x - 1} \pmod p \qquad \text{for all } r \in V.
+\]
+For $x \neq r$, we have $h_x - 1 = 1 + \1_{x \in V} - \1_{x \in U}$, and $r \notin U$ because $U \cap V = \emptyset$. Therefore, in $\F_p$,
+\[
+\prod_{x \neq r} (x - r)^{h_x - 1}
+= \left(\prod_{x \neq r} (x - r)\right) \cdot \frac{\prod_{w \in V \setminus \{r\}} (w - r)}{\prod_{y \in U} (y - r)}.
+\]
+By Wilson's theorem, $\prod_{x \neq r} (x - r) = (p-1)! \equiv -1 \pmod p$. Define the monic polynomials
+\[
+P_V(X) := \prod_{w \in V} (X - w), \qquad P_U(X) := \prod_{y \in U} (X - y) \in \F_p[X]
+\]
+of degrees $v = u+1$ and $u$ respectively (with $P_U \equiv 1$ when $u = 0$). For every $r \in V$, we have $P_U(r) \neq 0$,
+\[
+\prod_{w \in V \setminus \{r\}} (w - r) = (-1)^{v-1} P_V'(r) = (-1)^u P_V'(r),
+\qquad\text{and}\qquad
+\prod_{y \in U} (y - r) = (-1)^u P_U(r).
+\]
+Canceling $(-1)^u$ yields $1 = -P_V'(r)/P_U(r)$ in $\F_p$, i.e.,
+\[
+P_V'(r) + P_U(r) = 0 \quad \text{in } \F_p \qquad \text{for every } r \in V.
+\]
+Consider $R(X) := P_V'(X) + P_U(X) \in \F_p[X]$. We have $\deg(P_V') \le v - 1 = u$ and $\deg(P_U) = u$, so $\deg(R) \le u$, and the coefficient of $X^u$ is
+\[
+[X^u]\, R(X) = (u + 1) + 1 = u + 2 \in \F_p.
+\]
+Because $0 \le u \le (p-1)/2$ and $p \ge 11$, we have $2 \le u + 2 \le (p+3)/2 < p$, so $u + 2 \not\equiv 0 \pmod p$. Thus $R(X)$ is a nonzero polynomial of degree $u$ in $\F_p[X]$ with $v = u + 1$ distinct roots in $V$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fourier}]
+For any step $D \in G$ and $i \in \{0,\dots,p-1\}$, the $p$-AP $P_i(D) := \{(m-i)D : 0 \le m \le p-1\}$ contains $0 \notin K$, so $P_i(D) \cap K \neq \emptyset$ if and only if $D W_i \cap K \neq \emptyset$, i.e., $D \in K \cdot W_i^{-1}$. This proves the multiplicative covering equivalence.
+
+Note that $|G| = p(p-1)$, $|U_1| = p$, $|G/U_1| = p-1$, and each $W_i$ contains exactly one representative from every nonzero residue class modulo $p$, so $W_i$ is a transversal of $G/U_1$. Define the multiplicity function
+\[
+f_i(D) := |K \cap D W_i| = (1_K * 1_{W_i^{-1}})(D), \qquad D \in G,
+\]
+where $(a * b)(D) := \sum_{y \in G} a(y) b(D y^{-1})$. The covering condition is $f_i(D) \ge 1$ for all $D \in G$. For any fixed coset $d U_1$ ($d \in \F_p^\times$),
+\[
+\sum_{D \in d U_1} f_i(D) = \sum_{k \in K} |\{D \in d U_1 : D^{-1} k \in W_i\}| = |K| = p + m,
+\]
+because as $D$ runs over $d U_1$, $D^{-1} k$ runs over the coset $d^{-1} k U_1$, which meets the transversal $W_i$ in exactly one element. (In particular, $f_i(D) \ge 1$ on $d U_1$ implies $|K| \ge |U_1| = p$, so $m \ge 0$.) Setting $e_i(D) := f_i(D) - 1 \ge 0$, we have $\sum_{D \in d U_1} e_i(D) = m$, whence $\sum_{D \in d U_1} e_i(D)^2 \le \big(\sum_{D \in d U_1} e_i(D)\big)^2 = m^2$. Summing over all $p-1$ cosets of $U_1$ gives
+\[
+\sum_{D \in G} (f_i(D) - 1)^2 \le m^2 (p-1).
+\]
+Expanding the left-hand side using $\sum_{D \in G} f_i(D) = (p-1)(p+m)$ and $|G| = p(p-1)$ yields
+\[
+\sum_{D \in G} f_i(D)^2 \le (p-1)(p + 2m + m^2).
+\]
+By Parseval's identity on $G$ and $\widehat{f_i}(\chi) = \widehat{1_K}(\chi)\overline{\widehat{1_{W_i}}(\chi)}$,
+\[
+\sum_{D \in G} f_i(D)^2 = \frac{1}{|G|} \sum_{\chi \in \widehat{G}} |\widehat{1_K}(\chi)|^2 \, |\widehat{1_{W_i}}(\chi)|^2.
+\]
+If $\chi|_{U_1} = 1$ and $\chi \neq 1$, then $\chi$ factors through $G/U_1$ and sums to $0$ over the transversal $W_i$, so $\widehat{1_{W_i}}(\chi) = 0$. The trivial character $\chi = 1$ contributes
+\[
+\frac{|K|^2 |W_i|^2}{|G|} = \frac{(p+m)^2 (p-1)^2}{p(p-1)} = (p-1)\!\left(p + 2m + \frac{m^2}{p}\right).
+\]
+Subtracting the $\chi = 1$ contribution and averaging over $i = 0,1,\dots,p-1$ gives
+\[
+\frac{1}{|G|} \sum_{\chi|_{U_1} \neq 1} |\widehat{1_K}(\chi)|^2 \, \mu(\chi)
+\le (p-1)\!\left(m^2 - \frac{m^2}{p}\right)
+= m^2 (p-1)\!\left(1 - \frac{1}{p}\right).
+\]
+Finally, Parseval on $G$ gives $\frac{1}{|G|}\sum_{\chi \in \widehat{G}} |\widehat{1_K}(\chi)|^2 = |K|$, while for $\chi|_{U_1} = 1$ we have $\widehat{1_K}(\chi) = \sum_{x \in \F_p^\times} h_x \overline{\chi(x U_1)}$, so Parseval on $G/U_1 \cong \F_p^\times$ gives
+\[
+\frac{1}{|G|} \sum_{\chi|_{U_1} = 1} |\widehat{1_K}(\chi)|^2 = \frac{p-1}{p(p-1)} \sum_{x=1}^{p-1} h_x^2 = \frac{1}{p}\sum_{x=1}^{p-1} h_x^2.
+\]
+Subtracting the two identities gives the formula for the total primitive weight.
+\end{proof}
+
+\section{Growing Pinning Excess and the Asymptotic $2p+2$ Bound}\label{sec:growing}
+
+In this section we prove Theorem~\ref{thm:pinning_grow} and deduce Corollaries~\ref{cor:large} and~\ref{cor:all}. Write $R := \Z/p^2\Z$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pinning_grow}]
+\emph{Representing a cover.} Write $U(v) = 1 + pv \pmod{p^2}$ for $v \in \F_p$, so $U(v)U(w) = U(v+w)$. Fix a unit $a \in R^\times$. For $0 \le c \le p-1$ take the interval of integers $[c-p+1, c]$ and delete zero. Multiplying this set by $aU(v)$ gives the nonzero terms of a progression through zero. For each $k \in K$ there is a unique representative $t$ in the deleted interval with $at \equiv k \pmod p$. There is then a unique $v \in \F_p$ with $atU(v) = k \pmod{p^2}$. Assign $k$ to this position $v$ in $\F_p$. Every position receives at least one point, by the progression hypothesis. Thus $|K| \ge p$ and there are exactly $m$ excess occurrences, counted beyond one at each position.
+
+When $c$ decreases from $t$ to $t-1$ for $1 \le t \le p-1$, the only changing class is $at \bmod p$. Its multiplier changes from $t$ to $t-p = tU(-1/t)$ modulo $p^2$, with the inverse in $\F_p$. Its positions therefore move by $+1/t$. When that class is a singleton, the source position has an excess occurrence before the move, since it remains covered afterwards. The destination gains an excess occurrence. During any consecutive block of singleton changes we can track the $m$ excess occurrences by distinct tokens, moving any one token at the source to the destination at each change. These tokens represent counts, with no need to follow the identity of an original point.
+
+\emph{Several step classes in the same coordinates.} If $p \le 1 + L(m+1)$, inequality~\eqref{eq:finite} is immediate. Otherwise choose any integer $0 \le b \le p - 1 - L$ and set $I = \{b+1, \dots, b+L\}$ (in this branch $Q \le L < p$). At most $m+1$ nonzero classes have size at least two, since $|K| - (p-1) = m+1$. For each $x \in I$ at most $m+1$ choices of $d \in \F_p^\times$ send $x$ to such a class. As $L(m+1) < p - 1$, some $d$ sends all of $I$ to singleton classes. Fix any unit lift of $d$, still called $d$. Denote the unique point over $dx$ by $k_x$, and define $s_x \in \F_p$ by
+\[
+k_x = dx U(s_x) \pmod{p^2}.
+\]
+
+For each $q = 1, \dots, Q$, use $a = qd$ as an actual product modulo $p^2$. Process the changes with ordinary integer product $qt \in I$ in decreasing order of $t$. Here $\lfloor b/q \rfloor < t \le \lfloor (b+L)/q \rfloor$, so these form a consecutive block within $1, \dots, p-1$. At the event $x = qt$ the unique moving point is $k_x$. Its source is exactly $s_x$ for every such divisor $q$ of $x$, and its destination is $s_x + q/x$. We can choose the token histories independently for different $q$. The use of the same lifted product $dx$ for every representation is essential. If $m = 0$, the first singleton move at $q = 1$ is impossible, already proving~\eqref{eq:finite} in this case.
+
+\emph{The Surplus Token Graph.} Make the $L$ integers in $I$ vertices of a multigraph. For each $q$ separately and for each of its tokens join consecutive moves of that token by an edge directed from the larger event $x$ to the smaller event $y$. The token did not move in between, so each such edge satisfies
+\begin{equation}\label{eq:motion}
+s_y - s_x = q/x \quad \text{in } \F_p.
+\end{equation}
+For a fixed $x$ at most one outgoing edge has a given label $q$. Each label contributes at least $\lfloor L/q \rfloor - m$ edges, since there are at least $\lfloor L/q \rfloor$ multiples and at most $m$ first moves. Hence the number of edges is at least
+\[
+L\sum_{q=1}^Q \frac{1}{q} - Q(m+1) \ge L(\log Q - 1) \ge LD.
+\]
+By repeatedly removing vertices of degree below $D$ we retain a nonempty subgraph of minimum degree at least $D \ge 3$. Otherwise fewer than $LD$ edges would have been removed in total. Parallel edges give a cycle of length two. In the simple case there is an undirected cycle of length at most $g$. Indeed, absent such a cycle, the nonbacktracking paths from a root up to depth $r = g/2$ form a tree with distinct endpoints. Two distinct paths to one endpoint would produce a cycle of length at most $2r$. At depth $r$ there would already be at least $D(D-1)^{r-1} > L$ vertices.
+
+\emph{The short relation.} Traverse a simple cycle of length at most $g$ and add~\eqref{eq:motion} with signs determined by traversal. The left sides telescope. Each vertex contributes only from its outgoing edges on that cycle. With two outgoing edges the coefficients have opposite signs. Thus
+\[
+\sum_{i=1}^L \frac{a_i}{b+i} = 0 \quad \text{in } \F_p, \qquad
+a_i \in \Z, \quad |a_i| \le Q, \quad |\{i : a_i \neq 0\}| \le g.
+\]
+At the largest vertex of the cycle both edges are outgoing and their labels are distinct. Its coefficient is a nonzero difference of absolute value less than $p$. This also covers the two-edge case. The relation is nontrivial.
+
+There are at most $(1 + 2QL)^g$ candidate coefficient vectors, by listing their nonzero entries as index and signed value pairs and padding with blanks. For each nonzero vector with support $S$, clearing the denominators yields
+\[
+P(X) = \sum_{i \in S} a_i \prod_{j \in S \setminus \{i\}} (X + j).
+\]
+This has degree at most $g - 1$ and is nonzero modulo $p$ by evaluating at $-i$ for any $i \in S$, since $L, Q < p$. Hence the vector works for at most $g - 1$ offsets. Every one of the $p - L$ offsets must work for some vector, even though $d$ and all token choices may depend on the offset. This proves~\eqref{eq:finite}.
+
+\emph{Asymptotic inversion.}
+Taking $Q = 64$ first shows that $m$ tends to infinity. Put $u = \log(m+1)$ and then choose $Q = \lceil \exp(u/\log u) \rceil$ for sufficiently large $m$. We have $\log L = (1 + o(1))u$, $\log(1 + 2QL) = (1 + o(1))u$, and $\log(D - 1) = (1 + o(1))\log u$. Thus $g = (2 + o(1))u/\log u$. Taking logarithms in~\eqref{eq:finite} gives $\log p \le (2 + o(1))u^2/\log u$, since the first two terms have logarithm $O(u)$. This already implies $\log u \ge (1/2 - o(1))\log\log p$. Substitution gives $u \ge (1/2 - o(1))\sqrt{\log p\,\log\log p}$. Replacing $\log(m+1)$ by $\log m$ changes it by $o(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:large}]
+Translate a missing point in the specified fiber to zero. The translated set meets every fiber. Remove its points in the zero fiber to obtain $K$. A unit-step progression through zero has no other point of that fiber and zero was missing. Thus $K$ still meets every such progression. It lies in $R^\times$ and meets each nonzero fiber, giving $|H| = p - s + |K| \ge 2p - s + M(p)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:all}]
+Theorem~\ref{thm:gap} gives $|H| \ge 2p + 1$ for $p \ge 5$. If equality holds and $p \ge 11$, Theorem~\ref{thm:elim} supplies a fiber of size $p - 1$ or $p - 2$. For that fiber, Corollary~\ref{cor:large} gives $M(p) \le s + 1 \le 3$. This is impossible for sufficiently large $p$ by Theorem~\ref{thm:pinning_grow}. Taking complements gives the second assertion since $p^2 - (2p + 2) = (p - 1)^2 - 3$.
+\end{proof}
+
+\section{Fiber-Free Upper Bounds}\label{sec:upper}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper3p4}]
+First let $p \ge 7$ be prime. Define $H \subseteq \Z/p^2\Z$ fiber by fiber as follows:
+\begin{itemize}
+\item Set $H_0 := \F_p \setminus \{0\}$ (so fiber $0$ omits only $0$, $h_0 = p-1$).
+\item Set $H_1 := \F_p \setminus \{0\}$ (so fiber $1$ omits only $1$, $h_1 = p-1$).
+\item For each prime $q < p$, place the unique element $q^{-1} \bmod p^2 \in (\Z/p^2\Z)^\times$ into fiber $x_q := q^{-1} \bmod p \in \{2,\dots,p-1\}$. These fibers are pairwise distinct since distinct primes $q < p$ are distinct modulo $p$, and $x_q \neq 0, 1$ since $2 \le q < p$.
+\item Because $p \ge 7$ is odd, $p - 1 \ge 6$ is even and hence composite, so $p - 1 \notin \{x_q : q < p \text{ prime}\}$ (since $(p-1)^{-1} \equiv p-1 \pmod p$). Place $p^2 - 1 \equiv -1 \pmod{p^2}$ into fiber $p - 1$.
+\item Because $p \ge 7$, $4 \in \{2,\dots,p-3\}$ is composite and not congruent to $0, 1, p-1 \pmod p$, so $x_4 := 4^{-1} \bmod p \in \{2,\dots,p-2\}$ is distinct from $\{x_q : q < p \text{ prime}\}$ and $p-1$. Place $x_4$ itself (i.e., $z = 0$) into fiber $x_4$.
+\item Into every remaining unused fiber $x \in \{2,\dots,p-2\}$, place one arbitrary element (e.g., $x$).
+\end{itemize}
+Then $h_0 = h_1 = p-1$ and $h_x = 1$ for all $x \in \{2,\dots,p-1\}$, so $H$ is fiber-free of size $2(p-1) + (p-2) = 3p-4$.
+
+To check that $H$ meets every $p$-AP $P$ of nonzero step $D \in \Z/p^2\Z$: if $p \mid D$, then $P$ is a full fiber $x + p\Z/p^2\Z$, met because $h_x \ge 1$ for all $x$. Suppose $D \in (\Z/p^2\Z)^\times$ and $P$ avoids $H$ in fibers $0$ and $1$. Then $P$ contains both $0$ and $1$. Reversing $P$ if necessary (replacing $D$ by $-D$), assume $0$ occurs at index $i$ and $1$ at index $i + t$ with $1 \le t \le p-1$ and $0 \le i \le p - 1 - t$. Then $tD \equiv 1 \pmod{p^2}$, so $D \equiv t^{-1} \pmod{p^2}$ and $P = \{(m-i)D \bmod p^2 : 0 \le m \le p-1\}$.
+\begin{itemize}
+\item If $t = 1$, then $D \equiv 1 \pmod{p^2}$ and $P = \{-i, \dots, p-1-i\} \bmod p^2$ ($0 \le i \le p-2$). If $i = 0$, then $P = \{0,1,\dots,p-1\}$ contains $x_4 \in H$; if $1 \le i \le p-2$, then $P$ contains $-1 \equiv p^2 - 1 \in H$.
+\item If $2 \le t \le p-1$, choose any prime divisor $q \le t$ of $t$ and set $k := t/q \in \{1,\dots,t-1\}$. Then $0 \le i < i+k < i+t \le p-1$, so the $(i+k)$-th term of $P$ is $kD = (t/q)t^{-1} \equiv q^{-1} \pmod{p^2} \in P \cap H$.
+\end{itemize}
+Thus every $p$-AP of nonzero step meets $H$.
+
+For $p = 5$, take $H_0 = H_1 = \F_5 \setminus \{0\}$, fiber $2$ containing $\{2, 17\}$ (note $17 \equiv 3^{-1} \pmod{25}$), fiber $3$ containing $\{13\}$ ($13 \equiv 2^{-1} \pmod{25}$), and fiber $4$ containing $\{24\}$ ($24 \equiv -1 \pmod{25}$). Then $H$ is fiber-free of size $4 + 4 + 2 + 1 + 1 = 12$, and the identical check covers $t = 1$ ($2 \in \{0,1,2,3,4\}$ for $i = 0$, and $24 \in P$ for $1 \le i \le 3$) and $t \in \{2,3,4\}$ (via prime divisors $q \in \{2,3\}$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper_asymp}]
+Set $s := \left\lfloor \frac{\ln p}{40 \ln\ln p} \right\rfloor$ and $Y := e^{3s}$, assuming $p$ is sufficiently large that $s \ge 2$, $2s + 1 < p$, and the asymptotic inequalities below hold. Define:
+\begin{itemize}
+\item $H_0 := \F_p \setminus \{0\}$ (omitting only $0$, $h_0 = p-1$);
+\item $H_1 := \F_p \setminus \{0,1,\dots,s-1\}$ (omitting $1 + pa_j$ with $a_j := j - 1$ for $j = 1,\dots,s$, $h_1 = p-s$).
+\end{itemize}
+We assign at most one element to each fiber in $\{2,\dots,p-1\}$ in two stages below, then place one arbitrary element into every remaining unused fiber in $\{2,\dots,p-1\}$. The resulting set $H$ satisfies $h_0 = p-1$, $h_1 = p-s \in \{1,\dots,p-2\}$, and $h_x = 1$ for $2 \le x \le p-1$, so $H$ is fiber-free of size $(p-1) + (p-s) + (p-2) = 3p - 3 - s$. Every $p$-AP of step divisible by $p$ is hit because $h_x \ge 1$ for all $x$.
+
+Let $P$ be any $p$-AP of unit step $D \in (\Z/p^2\Z)^\times$ avoiding $H$ in fibers $0$ and $1$. Then $P$ contains $0$ and $1 + pa_j$ for some $j \in \{1,\dots,s\}$. Reversing $P$ if needed so $0$ precedes $1 + pa_j$, let $0$ appear at index $i$ and $1 + pa_j$ at index $i + t$ ($1 \le t \le p-1$, $0 \le i \le p-1-t$). Then $D \equiv t^{-1}(1 + pa_j) \pmod{p^2}$ and $P = \{(m-i)D \bmod p^2 : 0 \le m \le p-1\}$.
+
+\emph{Stage 1: Small steps $1 \le t \le \lfloor p/(2s+1) \rfloor$.}
+For each $j \in \{1,\dots,s\}$, reserve the two fibers $p-j$ and $j+1$. Since $2s+1 < p$, we have $s + 1 < p - s$, so these $2s$ fibers are pairwise distinct and lie in $\{2,\dots,p-1\}$. Place
+\[
+(-j)(1 + pa_j) \bmod p^2 \in H \;\text{ (fiber } p-j\text{)},
+\qquad
+(j+1)(1 + pa_j) \bmod p^2 \in H \;\text{ (fiber } j+1\text{)}.
+\]
+For any $1 \le t \le \lfloor p/(2s+1) \rfloor$ and any $j \in \{1,\dots,s\}$, we have $(2j+1)t \le (2s+1)t \le p$:
+\begin{itemize}
+\item if $i \ge jt$, then $m := i - jt \in \{0,\dots,p-1\}$, and $(m-i)D = (-jt)D \equiv (-j)(1+pa_j) \pmod{p^2} \in P \cap H$;
+\item if $i \le jt - 1$, then $m := i + (j+1)t \le (2j+1)t - 1 \le p-1$, so $m \in \{0,\dots,p-1\}$, and $(m-i)D = ((j+1)t)D \equiv (j+1)(1+pa_j) \pmod{p^2} \in P \cap H$.
+\end{itemize}
+
+\emph{Stage 2: Remaining steps $\lfloor p/(2s+1) \rfloor < t \le p-1$.}
+Call an integer $t \ge 1$ \emph{$Y$-smooth} if every prime divisor of $t$ is at most $Y$, and let $\psi(p,Y)$ be the number of $Y$-smooth integers in $\{1,\dots,p\}$. Define the divisor set
+\[
+\mathcal{D} := \{q \text{ prime} : Y < q \le p-1\}
+\;\cup\;
+\left\{t \in \left(\left\lfloor \frac{p}{2s+1} \right\rfloor,\; p-1\right] : t \text{ is } Y\text{-smooth}\right\}.
+\]
+Every integer $t \in (\lfloor p/(2s+1)\rfloor, p-1]$ is divisible by some $d \in \mathcal{D}$ (either a prime factor $q > Y$, or $t$ itself if $t$ is $Y$-smooth). Process all pairs $(j,d)$ with $1 \le j \le s$ and $d \in \mathcal{D}$ in nondecreasing order of $d$. For each $(j,d)$, letting $d^{-1}$ denote the inverse of $d$ in $(\Z/p^2\Z)^\times$, consider the $d-1$ candidate fibers
+\[
+x_c := (c d^{-1}) \bmod p, \qquad c \in \{1,2,\dots,d-1\}.
+\]
+Because $d \le p-1$, these $d-1$ fibers are pairwise distinct and disjoint from $\{0,1\}$ (as $c \not\equiv 0, d \pmod p$ for $1 \le c < d < p$). If an unused fiber $x_c$ exists, place $c d^{-1}(1 + pa_j) \bmod p^2$ into fiber $x_c$. Then for every $t \in \{1,\dots,p-1\}$ divisible by $d$, setting $k := c(t/d)$ gives $1 \le k \le t - 1$, so $m := i + k$ satisfies $0 \le i < m < i + t \le p-1$ and the $m$-th term of $P$ is $kD = c(t/d)t^{-1}(1 + pa_j) \equiv c d^{-1}(1 + pa_j) \pmod{p^2} \in P \cap H$.
+
+\emph{Collision-free greedy guarantee.}
+It remains to show that at every step $(j,d)$ in Stage~2, fewer than $d-1$ fibers in $\{2,\dots,p-1\}$ are already occupied (and that the final count of occupied fibers is at most $p-2$). We use the classical prime estimates of Rosser and Schoenfeld~\cite[Corollary~1 to Theorem~2, (3.6), and Corollary to Theorem~5, (3.20)]{RS}: $\pi(x) < 1.25506\, x/\ln x < \frac{2x}{\ln x}$ for all $x \ge 2$, and $\sum_{q \le Y} \frac{1}{q} < \ln\ln Y + B + \frac{1}{(\ln Y)^2}$ (with $B < 0.27$) for all $Y > 1$, whence $\sum_{3 \le q \le Y} \frac{1}{q} \le \ln\ln Y + 2$ for all $Y \ge 3$. To bound $\psi(p,Y)$, apply Rankin's trick with $\alpha := 1 - \frac{1}{2\ln Y}$ (note $\ln Y = 3s \ge 6$, so $\alpha \ge \frac{11}{12} > \frac{1}{2}$):
+\[
+\psi(p,Y)
+\le \sum_{\substack{t \ge 1 \\ t\text{ } Y\text{-smooth}}} \left(\frac{p}{t}\right)^\alpha
+= p^\alpha \prod_{q \le Y} \frac{1}{1 - q^{-\alpha}}.
+\]
+For every prime $q \le Y$, we have $q^{-\alpha} = q^{-1} q^{1/(2\ln Y)} \le e^{1/2}/q$. For $q = 2$, $(1 - 2^{-\alpha})^{-1} < (1 - 2^{-1/2})^{-1} < 3.5$; for $q \ge 3$, $q^{-\alpha} \le e^{1/2}/3 < 0.55$, where $-\ln(1-u) \le 1.5u$, and $1.5 e^{1/2} < 2.5$. Hence
+\[
+\prod_{q \le Y} \frac{1}{1 - q^{-\alpha}}
+\le 3.5 \exp\!\left(2.5 \sum_{3 \le q \le Y} \frac{1}{q}\right)
+\le 3.5 \exp\!\big(2.5(\ln\ln Y + 2)\big)
+\le 520 (\ln Y)^{2.5},
+\]
+using $3.5 e^5 < 520$. Since $\ln Y = 3s \le \frac{3\ln p}{40\ln\ln p}$, we have $\frac{\ln p}{2\ln Y} \ge \frac{20}{3}\ln\ln p$ and $\ln Y < \ln p$ (for $p \ge 3$), giving
+\[
+\psi(p,Y)
+\le 520 \, p \, (\ln p)^{5/2} \exp\!\left(-\frac{20}{3}\ln\ln p\right)
+= 520 \, p \, (\ln p)^{-25/6}.
+\]
+Now bound the number of already-occupied fibers in $\{2,\dots,p-1\}$ immediately before placing $(j,d)$:
+\begin{itemize}
+\item \emph{Case 1: $d \le \lfloor p/(2s+1) \rfloor$.} Every $d' \in \mathcal{D}$ with $d' \le d$ is a prime $q' \in (Y, d]$. Hence strictly fewer than $2s + s\pi(d)$ fibers are occupied. Since $d > Y = e^{3s}$, we have $\ln d > 3s$, so $s\pi(d) < s \cdot \frac{2d}{\ln d} < \frac{2}{3}d$. Moreover, $2s + 1 < \frac{1}{3}e^{3s} < \frac{1}{3}d$ for all $s \ge 1$. Thus the number of occupied fibers is less than $2s + s\pi(d) < (\frac{1}{3}d - 1) + \frac{2}{3}d = d - 1$.
+\item \emph{Case 2: $d > \lfloor p/(2s+1) \rfloor$.} Strictly fewer than $2s + s\pi(d) + s\psi(p,Y)$ fibers are occupied. For sufficiently large $p$, $d > \frac{p}{2s+1} > \sqrt{p}$ (so $\ln d > \frac{1}{2}\ln p$), whence
+\[
+s\pi(d) < \frac{\ln p}{40\ln\ln p} \cdot \frac{4d}{\ln p} = \frac{d}{10\ln\ln p} = o(d),
+\qquad 2s = o(d),
+\]
+and
+\[
+s\psi(p,Y) \le \frac{\ln p}{40\ln\ln p} \cdot 520 \, p \, (\ln p)^{-25/6}
+= O\!\left(\frac{p}{(\ln p)^{19/6}\ln\ln p}\right)
+= o\!\left(\frac{p}{2s+1}\right) = o(d).
+\]
+Hence $2s + s\pi(d) + s\psi(p,Y) < d - 1$ for all sufficiently large $p$.
+\end{itemize}
+Finally, the total number of fibers used in Stages~1 and~2 is at most $2s + s\pi(p-1) + s\psi(p,Y) = O(p/\ln\ln p) < p - 2$ for sufficiently large $p$, so every assignment succeeds without collision.
+\end{proof}
+
+\section{Explicit Finite Examples and Open Questions}\label{sec:finite}
+For primes $p \ge 5$, let $f(p)$ denote the minimum size of a fiber-free $p$-AP hitting set in $\Z/p^2\Z$.
+
+\begin{remark}[Explicit finite-variant certificates at $p=29$ and $p=31$]
+For $p=29$ and $p=31$ we take $s=2$ and obtain $|H|=3p-5$, namely $82$ and $88$, respectively. The cutoff $Y=e^6>31$ in Theorem~\ref{thm:upper_asymp} would make every positive $t\le30$ smooth. Instead, use the reduced Stage~2 divisor family $\mathcal{D}_* := \{4\}\cup\{q\text{ prime}:3\le q<p\}$. Every integer $3\le t\le p-1$ has a divisor in $\mathcal{D}_*$. Indeed, take an odd prime factor if one exists and take $4$ if $t$ is a power of two. Keep Stage~1 with $s=2$ (omitting $0$ in fiber $0$ and $\{1, 1+p\}$ in fiber $1$, reserving the four fibers $\{2, 3, p-2, p-1\}$). For each $d \in \mathcal{D}_*$, pick $c \in \{1,\dots,d-1\}$ from the table below and place $c d^{-1} \bmod p^2$ (for $a_1 = 0$) and $(d-c) d^{-1}(1+p) \bmod p^2$ (for $a_2 = 1$) into their respective fibers $c d^{-1} \bmod p$ and $(d-c) d^{-1} \bmod p$:
+\begin{center}
+\begin{tabular}{r|cc|cc}
+$d$ & $c$ ($p=29$) & fibers mod $29$ & $c$ ($p=31$) & fibers mod $31$ \\ \hline
+3 & 1 & 10, 20 & 1 & 21, 11 \\
+4 & 1 & 22, 8 & 1 & 8, 24 \\
+5 & 1 & 6, 24 & 1 & 25, 7 \\
+7 & 1 & 25, 5 & 1 & 9, 23 \\
+11 & 2 & 16, 14 & 1 & 17, 15 \\
+13 & 1 & 9, 21 & 1 & 12, 20 \\
+17 & 1 & 12, 18 & 2 & 22, 10 \\
+19 & 1 & 26, 4 & 1 & 18, 14 \\
+23 & 2 & 19, 11 & 1 & 27, 5 \\
+29 & -- & -- & 5 & 13, 19
+\end{tabular}
+\end{center}
+In each prime's column, all listed fibers are pairwise distinct and disjoint from $\{0, 1, 2, 3, p-2, p-1\}$ (leaving five unused fibers in $\{2,\dots,p-1\}$, each filled with one arbitrary element). The Stage~1 and Stage~2 coverage arguments of Theorem~\ref{thm:upper_asymp} apply verbatim, establishing $f(29) \le 82$ and $f(31) \le 88$ purely by direct arithmetic inspection.
+\end{remark}
+
+\begin{remark}[Open problems]
+Theorems~\ref{thm:gap}, \ref{thm:upper3p4}, and~\ref{thm:upper_asymp} together with Corollary~\ref{cor:all} show that $11 \le f(5) \le 12$, $15 \le f(7) \le 17$, $f(p) \ge 2p+1$ for every prime $p \ge 5$, and
+\[
+2p + 2 \le f(p) \le 3p - 3 - \left\lfloor \frac{\ln p}{40\ln\ln p} \right\rfloor
+\]
+for all sufficiently large primes $p$. Lifting the unconditional lower bound from $2p+1$ to $2p+2$ over the full prime range (in particular, for every prime $p \ge 11$ or $p \ge 5$) remains open; by Theorem~\ref{thm:elim}, for $p \ge 11$ this reduces to strengthening the single-point pinning bound (Theorem~\ref{thm:pinning}) from $|K| \ge p+2$ to $|K| \ge p+3$ and establishing the corresponding two-point pinning bound $|K| \ge p+4$, where the two-point pinning condition requires $K \subseteq (\Z/p^2\Z)\setminus p\Z/p^2\Z$ (with $1 \le h_x \le p-1$ for all $x \neq 0$) to meet every unit-step $p$-AP passing through \emph{either} of two specified distinct omitted points of $p\Z/p^2\Z$ (a unit-step $p$-AP visits each fiber once, so it cannot contain both). More broadly, while Corollary~\ref{cor:large} yields a growing excess above $2p$ for nearly full fibers of fixed deficit $s$, Corollary~\ref{cor:all} does not establish a growing excess above $2p$ for unrestricted fiber-free hitting sets (leaving open the case of many small fibers at larger sizes), and determining the true asymptotic behavior of $f(p)$---in particular, whether $f(p) = (2 + o(1))p$, $(3 - o(1))p$, or an intermediate linear rate---remains open. Via Proposition~\ref{prop:fourier}, sharp pinning bounds for small primes are closely tied to lower-tail estimates on the averaged primitive character sum $\mu(\chi)$ over $(\Z/p^2\Z)^\times$.
+\end{remark}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{11}
+\bibitem{BSe} S.~Ball and O.~Serra, \emph{Punctured Combinatorial Nullstellens\"atze}, Combinatorica \textbf{29} (2009), no.~5, 511--522.
+\bibitem{BS} A.~E.~Brouwer and A.~Schrijver, \emph{The blocking number of an affine space}, J. Combin. Theory Ser. A \textbf{24} (1978), 251--253.
+\bibitem{E+} C.~Elsholtz, J.~F\"uhrer, E.~F\"uredi, B.~Kov\'acs, P.~P.~Pach, D.~G.~Simon, and N.~Velich, \emph{Maximal line-free sets in $\mathbb{F}_p^n$}, Period. Math. Hungar. \textbf{90} (2025), 7--21, \url{https://arxiv.org/abs/2310.03382}
+\bibitem{Goel26} D.~Goel, \emph{Halbeisen and Halbeisen's (2005) Prime-Cube Question Is Answered Affirmatively for $p=5$}, Zenodo preprint, December 31, 2026, \href{https://doi.org/10.5281/zenodo.25826961}{doi:10.5281/zenodo.25826961}
+\bibitem{HH} L.~Halbeisen and S.~Halbeisen, \emph{Avoiding arithmetic progressions in cyclic groups}, Elem. Math. \textbf{60} (2005), 114--123, \href{https://doi.org/10.4171/EM/16}{doi:10.4171/EM/16}
+\bibitem{J} R.~E.~Jamison, \emph{Covering finite fields with cosets of subspaces}, J. Combin. Theory Ser. A \textbf{22} (1977), 253--266.
+\bibitem{K} B.~Kov\'acs, \emph{A superlinear improvement on line-free sets in $\mathbb{F}_p^3$}, arXiv:2605.23437v2, 2026, \url{https://arxiv.org/abs/2605.23437}
+\bibitem{RS} J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), no.~1, 64--94.
+\bibitem{SW12} T.~Sz\H{o}nyi and Zs.~Weiner, \emph{A stability theorem for lines in Galois planes of prime order}, Des. Codes Cryptogr. \textbf{62} (2012), 103--108, \href{https://doi.org/10.1007/s10623-011-9495-z}{doi:10.1007/s10623-011-9495-z}
+\bibitem{SW} T.~Sz\H{o}nyi and Zs.~Weiner, \emph{On the stability of small blocking sets}, J. Algebraic Combin. \textbf{40} (2014), no.~1, 279--292.
+\bibitem{Y} Z.~Yang, \emph{On the Independence Number of Some Hypergraph}, M.S. thesis, Auburn University, 2018, \url{https://hdl.handle.net/10415/6270}
+\end{thebibliography}
+
+\end{document}
