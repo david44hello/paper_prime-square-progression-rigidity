@@ -48,15 +48,16 @@
 \begin{abstract}
 Halbeisen and Halbeisen (2005) proved that a subset of $\mathbb{Z}/p^2\mathbb{Z}$ containing no $p$-term arithmetic progression of nonzero step has size at most $(p-1)^2$ for every prime $p$. We classify and count all sets attaining this bound: each omits one full residue class modulo $p$ and exactly one point from each of the remaining $p-1$ classes, giving exactly $p^p$ maximum sets. Every set of this kind within one point of the maximum omits a residue class modulo $p$, and for sufficiently large primes the same holds within two points. The proof introduces the Carry-Shift Field Sum over $\mathbb{F}_p^2$ together with a formal derivative identity.
 
-For every odd prime $p$ and any hitting set $H \subseteq \mathbb{Z}/p^2\mathbb{Z}$ meeting every $p$-term arithmetic progression of nonzero step while containing no full residue class modulo $p$, we prove a carry-intersection stability bound in terms of the intersections of a fiber with its translates. For single-point pinning by a unit set $K \subseteq (\mathbb{Z}/p^2\mathbb{Z})^\times$ meeting every unit-step $p$-term progression through $0$, we prove $|K| \ge p+2$ for every prime $p \ge 5$ under $1 \le |K \cap (x + p\mathbb{Z}/p^2\mathbb{Z})| \le p-1$ ($x \in \mathbb{F}_p^\times$), give a multiplicative covering formulation with a Parseval bound, and prove unconditionally (allowing full nonzero fibers as well, provided $K$ meets every nonzero residue class modulo $p$) the growing excess $|K| - p \ge \exp((1/2 - o(1))\sqrt{\log p\,\log\log p})$ as $p \to \infty$ via a Surplus Token Graph across multiple step classes and short cycles.
+For every odd prime $p$ and any hitting set $H \subseteq \mathbb{Z}/p^2\mathbb{Z}$ meeting every $p$-term arithmetic progression of nonzero step while containing no full residue class modulo $p$, we prove a carry-intersection stability bound in terms of the intersections of a fiber with its translates. For single-point pinning by a unit set $K \subseteq (\mathbb{Z}/p^2\mathbb{Z})^\times$ meeting every unit-step $p$-term progression through $0$, we prove $|K| \ge p+2$ for every prime $p \ge 5$ under $1 \le |K \cap (x + p\mathbb{Z}/p^2\mathbb{Z})| \le p-1$ ($x \in \mathbb{F}_p^\times$) and give a multiplicative covering formulation with a Parseval bound. Allowing full nonzero fibers as well (provided $K$ meets every nonzero residue class modulo $p$), we establish an explicit finite inequality yielding the subpolynomial excess $|K| - p \ge \exp((1/2 - o(1))\sqrt{\log p\,\log\log p})$ via a Surplus Token Graph across multiple step classes, and strengthen this asymptotically to the power lower bound $|K| \ge p + c\, p^{1/7}(\log p)^{-8/7}$ for an absolute constant $c > 0$ and all sufficiently large primes $p$ via a Prime-Separated Four-Cycle in a bipartite graph of wrapped prime-scale moves.
 
-Combining carry-intersection stability, single-point pinning, and Wilson's theorem yields the unconditional gap $|H| \ge 2p+1$ for every prime $p \ge 5$, while no fiber-free hitting set exists at $p=3$. Consequently, in any $p$-term progression-free subset of $\mathbb{Z}/p^3\mathbb{Z}$, every $p$-coset slice of size $(p-1)^2$ or $(p-1)^2 - 1$ omits an entire residue class modulo $p^2$. For $p \ge 11$, a polynomial-derivative argument forces any fiber-free hitting set of size $2p+1$ to have a fiber of size $p-1$ or $p-2$; combined with the growing pinning excess, this improves the unconditional fiber-free bound to $|H| \ge 2p+2$ (equivalently, at most $(p-1)^2 - 3$ points in any progression-free set meeting every residue class modulo $p$) for all sufficiently large primes $p$.
+Combining carry-intersection stability, single-point pinning, and Wilson's theorem yields the unconditional gap $|H| \ge 2p+1$ for every prime $p \ge 5$, while no fiber-free hitting set exists at $p=3$. Consequently, in any $p$-term progression-free subset of $\mathbb{Z}/p^3\mathbb{Z}$, every $p$-coset slice of size $(p-1)^2$ or $(p-1)^2 - 1$ omits an entire residue class modulo $p^2$. For $p \ge 11$, a polynomial-derivative argument forces any fiber-free hitting set of size $2p+1$ to have a fiber of size $p-1$ or $p-2$; combined with the growing pinning excess, this improves the unconditional fiber-free bound to $|H| \ge 2p+2$ (equivalently, at most $(p-1)^2 - 3$ points in any progression-free set meeting every residue class modulo $p$) for all sufficiently large primes $p$. Moreover, combining the power pinning lower bound with carry-intersection stability shows that every fiber-free $p$-term progression hitting set $H \subseteq \mathbb{Z}/p^2\mathbb{Z}$ occupying more than $p/2$ points of at least one residue class modulo $p$ satisfies $|H| \ge 2p + c'\, p^{1/7}(\log p)^{-8/7}$ for an absolute constant $c' > 0$ and all sufficiently large primes $p$.
 
 In the opposite direction, we construct fiber-free hitting sets of size $12$ for $p=5$, size $3p-4$ for every prime $p \ge 7$, and size $3p - 3 - \lfloor \frac{\ln p}{40\ln\ln p} \rfloor$ for all sufficiently large primes $p$. All proofs are purely mathematical, requiring no computer-assisted search or enumeration.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QKLHM.JTDQL}{mathpreprints.org/QKLHM.JTDQL} and \href{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2027-01-01, 09:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25862497}{doi:10.5281/zenodo.25862497} (latest \href{https://doi.org/10.5281/zenodo.25862496}{25862496}) \textperiodcentered{} \href{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/v1}{GitHub v1}
+\item \textbf{2027-01-01, 13:30 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25867438}{doi:10.5281/zenodo.25867438} (latest \href{https://doi.org/10.5281/zenodo.25862496}{25862496}) \textperiodcentered{} \href{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/v2}{GitHub v2}
 \end{itemize}}
 \footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/main/lean}}
 \setcounter{footnote}{2}
@@ -193,7 +194,7 @@ p \le 1 + L(m+1) + (g-1)(1+2QL)^g.
 All logarithms are natural.
 \end{theorem}
 
-For each odd prime $p$, define $M(p)$ as the least possible excess $m = |K| - p$ in Theorem~\ref{thm:pinning_grow} (this minimum exists since $(\Z/p^2\Z)^\times$ is admissible).
+Theorem~\ref{thm:pinning_power} below strengthens this asymptotic lower bound on $m$ to a power of $p$, while Theorem~\ref{thm:pinning_grow} retains the explicit finite inequality~\eqref{eq:finite} valid for every odd prime $p$ and every integer $Q \ge 64$. For each odd prime $p$, define $M(p)$ as the least possible excess $m = |K| - p$ in Theorem~\ref{thm:pinning_grow} (this minimum exists since $(\Z/p^2\Z)^\times$ is admissible).
 
 \begin{corollary}[Nearly full fiber bound]\label{cor:large}
 Let $p$ be an odd prime, and let $H \subseteq \Z/p^2\Z$ meet every $p$-term arithmetic progression of nonzero step. If a fiber contains exactly $p - s$ points of $H$ with $1 \le s \le p - 1$, then
@@ -227,8 +228,29 @@ For every sufficiently large prime $p$, there exists a fiber-free $p$-AP hitting
 \]
 \end{theorem}
 
+Strengthening the asymptotic single-point pinning lower bound of Theorem~\ref{thm:pinning_grow} from subpolynomial to polynomial order in $p$, our final main theorem and corollary establish a power lower bound on the pinning excess and deduce a matching power stability gap above $2p$ whenever a fiber-free hitting set occupies more than half of some residue class modulo $p$.
+
+\begin{theorem}[Power lower bound for single-point pinning]\label{thm:pinning_power}
+There exist absolute constants $c > 0$ and $p_0$ such that for every prime $p \ge p_0$, if $K \subseteq (\Z/p^2\Z)^\times$ meets every nonzero residue class modulo $p$ and every $p$-term arithmetic progression of unit step containing $0$, then
+\[
+|K| \ge p + c\, p^{1/7}(\log p)^{-8/7},
+\]
+where $\log$ denotes the natural logarithm.
+\end{theorem}
+
+Full nonzero fibers are allowed in Theorem~\ref{thm:pinning_power}; occupation of every nonzero residue class modulo $p$ is essential, since a single full nonzero fiber alone meets every unit-step progression. The proof of Theorem~\ref{thm:pinning_power} in Section~\ref{sec:power} is self-contained. Combining Theorem~\ref{thm:pinning_power} with the missing-point reduction of Corollary~\ref{cor:large} and the positive-intersection carry-stability bound of Theorem~\ref{thm:stability}(1) removes the deficit loss $s$ across the entire majority-fiber range $h_r > p/2$.
+
+\begin{corollary}[Power stability gap with a majority fiber]\label{cor:majority}
+There exist absolute constants $c' > 0$ and $p_1$ such that for every prime $p \ge p_1$, if $H \subseteq \Z/p^2\Z$ is a fiber-free $p$-AP hitting set containing more than $p/2$ points in some fiber $H_r$ ($r \in \{0,1,\dots,p-1\}$), then
+\[
+|H| \ge 2p + c'\, p^{1/7}(\log p)^{-8/7}.
+\]
+\end{corollary}
+
+Corollary~\ref{cor:majority} does not claim a growing excess when every fiber satisfies $h_x \le p/2$; in that unrestricted small-fiber regime, Corollary~\ref{cor:all} remains the strongest general lower bound ($|H| \ge 2p+2$ for all sufficiently large primes $p$).
+
 \paragraph{Methodological scope.}
-Sections~\ref{sec:fieldsum}--\ref{sec:upper} prove the stated results without computer-assisted search or enumeration. The asymptotic upper bound uses the prime-number estimates of Rosser and Schoenfeld~\cite{RS}. Section~\ref{sec:finite} gives finite certificates at $p=29$ and $p=31$ that can be checked by direct arithmetic.
+Sections~\ref{sec:fieldsum}--\ref{sec:power} prove the stated results without computer-assisted search or enumeration. The asymptotic upper bound uses the prime-number estimates of Rosser and Schoenfeld~\cite{RS}. Section~\ref{sec:power} uses only self-contained elementary prime estimates. Section~\ref{sec:finite} gives finite certificates at $p=29$ and $p=31$ that can be checked by direct arithmetic.
 
 \section{Idea of the Proof}
 
@@ -242,6 +264,9 @@ For a general fiber-free hitting set $H$, a fixed fiber $r$, and a nonzero shift
 
 \paragraph{Surplus Token Graph and asymptotic $2p+2$ (Theorem~\ref{thm:pinning_grow}, Corollaries~\ref{cor:large}--\ref{cor:all}).}
 In the single-point pinning problem (where $K \subseteq (\Z/p^2\Z)^\times$ meets every nonzero residue class modulo $p$ and every unit-step $p$-AP through $0$), fixing a unit step class $a$ and decreasing the cut $c$ from $t$ to $t-1$ on $[c-p+1, c]$ shifts the single changing class $at \bmod p$ by $+1/t$ in the principal-unit coordinate $v \in \F_p$, moving one of the $m = |K| - p$ excess occurrences (tokens) whenever that fiber is a singleton (tracking the same excess counts $e_i(D) = f_i(D) - 1$ appearing in Proposition~\ref{prop:fourier}). In the nontrivial branch $L(m+1) < p-1$ ($L = Q(m+1)$), for any offset $0 \le b \le p-1-L$ we choose a single step class $d$ sending the entire interval $I = \{b+1,\dots,b+L\}$ to singleton fibers. Then for each $x \in I$, every factorization $x = qt$ with $1 \le q \le Q$ moves the same point $k_x = dx(1+ps_x)$ under step class $a = qd$ from the shared source coordinate $s_x$ to $s_x + q/x$. Linking consecutive moves of each token produces a multigraph on $I$---which we call the \emph{Surplus Token Graph}---with enough edges to retain a subgraph of minimum degree at least $D \ge 3$ and hence a short cycle of length at most $g$. Telescoping $s_y - s_x = q/x$ around this cycle yields a nontrivial sparse reciprocal relation $\sum_{i=1}^L a_i/(b+i) = 0$ in $\F_p$; since each coefficient vector fits at most $g-1$ offsets $b$, counting offsets forces~\eqref{eq:finite}, whose inversion shows that $m$ grows faster than every fixed power of $\log p$ (Theorem~\ref{thm:pinning_grow}). Combining this growth with Theorem~\ref{thm:gap} and Theorem~\ref{thm:elim} rules out size $2p+1$ for all sufficiently large primes (Corollaries~\ref{cor:large} and~\ref{cor:all}).
+
+\paragraph{Prime-Separated Four-Cycle and power pinning bound (Theorem~\ref{thm:pinning_power}, Corollary~\ref{cor:majority}).}
+Put $B = p^{1/7}(\log p)^{-8/7}$. To strengthen the single-point pinning excess from subpolynomial order to $cB$, we argue by contradiction with $m = o(B)$ and choose $Q$ and $L$ afresh as in Section~\ref{sec:power}. Retaining the Surplus Token Graph mechanism of tracking moving excess tokens across singleton fibers, we extract a structured cycle that we call the \emph{Prime-Separated Four-Cycle}. Working on the single short interval $[1, L]$ of singleton fibers under one fixed lift $d \in (\Z/p^2\Z)^\times$, we process all wrapped blocks $qt = x + hp$ ($0 \le h < q$) across all prime scales $\sqrt{Q} < q \le Q$ and retain only edges leaving qualifying sources $x \in [1, L]$ divisible by a unique large prime $P_x > Q^{3/2}$. This divisibility forces $P_x \nmid y$ on every edge $x \to y$, ensures that keeping one edge per source-label pair $(x, r)$ ($r = q - h$) yields a simple bipartite graph, and leaves enough edges that Cauchy's inequality produces a four-cycle between two qualifying sources $x, x'$ with \emph{distinct} large primes $P_x \neq P_{x'}$ sharing two distinct targets $y, z$. Summing the edge equations around this four-cycle gives a four-term reciprocal relation in $\F_p$ whose coefficient at $x$ is the nonzero difference of two distinct outgoing labels. After clearing denominators by $xx'yz$, the numerator has absolute value at most $8QL^3 < p$, so it vanishes in $\Z$; reducing modulo $P_x$ annihilates every term except the one from $x$, giving a contradiction (Theorem~\ref{thm:pinning_power}). For a fiber-free hitting set $H$ with a fiber of size $p - s > p/2$, balancing the pinning bound $|H| - 2p \ge cB - s$ (from Corollary~\ref{cor:large} and Theorem~\ref{thm:pinning_power}) against the positive-intersection bound $|H| - 2p \ge s/2 - 1$ (from Theorem~\ref{thm:stability}(1)) eliminates $s$ and yields Corollary~\ref{cor:majority}.
 
 \paragraph{Upper-bound constructions (Theorems~\ref{thm:upper3p4}--\ref{thm:upper_asymp}).}
 In the single-omission construction at $p \ge 7$ (Theorem~\ref{thm:upper3p4}), omitting only $0$ in fiber $0$ and $1$ in fiber $1$ forces any avoiding unit-step progression $P$---after reversing $P$ if necessary---to contain $0$ before $1$ at some separation $t \in \{1,\dots,p-1\}$. Placing prime inverses $q^{-1} \bmod p^2$ in distinct fibers handles all $2 \le t \le p-1$, while two dedicated points ($x_4$ and $-1 \bmod p^2$) handle $t = 1$, giving size $3p-4$ (with an explicit variant of size $12$ at $p=5$). In the multi-omission construction for large $p$ (Theorem~\ref{thm:upper_asymp}), we omit $0$ in fiber $0$ and $s$ points $1 + pa_j$ in fiber $1$, so each placed lift depends on the omitted point $1 + pa_j$: $2s$ reserved fibers cover all small steps $1 \le t \le \lfloor p/(2s+1)\rfloor$, while a greedy assignment over primes $q > Y$ and $Y$-smooth integers---shown collision-free by Rankin's trick and Rosser--Schoenfeld bounds---covers the remaining steps and shaves $\lfloor \frac{\ln p}{40\ln\ln p}\rfloor$ off $3p-3$.
@@ -727,6 +752,111 @@ Hence $2s + s\pi(d) + s\psi(p,Y) < d - 1$ for all sufficiently large $p$.
 Finally, the total number of fibers used in Stages~1 and~2 is at most $2s + s\pi(p-1) + s\psi(p,Y) = O(p/\ln\ln p) < p - 2$ for sufficiently large $p$, so every assignment succeeds without collision.
 \end{proof}
 
+\section{Power Lower Bound for Single-Point Pinning and Majority Fibers}\label{sec:power}
+
+In this section we prove Theorem~\ref{thm:pinning_power} via the \emph{Prime-Separated Four-Cycle} and deduce Corollary~\ref{cor:majority}. Write $R := \Z/p^2\Z$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pinning_power}]
+\emph{Elementary prime estimates.} Write $\ell$ for a prime, $\pi(X)$ for the number of primes at most $X$, and $\theta(X) = \sum_{\ell \le X} \log\ell$. We use
+\[
+ \pi(X) \gg X/\log X, \qquad
+ \sum_{\ell \le X} \frac{\log\ell}{\ell - 1} \le \log X + O(1).
+\]
+For the first bound take $n = \lfloor X/2 \rfloor$. We have $\binom{2n}{n} \ge 4^n/(2n+1)$ and each prime power dividing the binomial coefficient to its full exponent is at most $2n$. Indeed, the exponent of a prime $\ell$ is the sum over $j \ge 1$ of $\lfloor 2n/\ell^j \rfloor - 2\lfloor n/\ell^j \rfloor$, by counting multiples of each power. Each term is zero or one and vanishes for powers larger than $2n$. Thus $\binom{2n}{n} \le (2n)^{\pi(2n)}$, proving the first estimate. Also $\theta(2n) - \theta(n) \le 2n\log 2$, since primes in $(n, 2n]$ divide that binomial coefficient. Summing at powers of two and rounding up gives $\theta(X) = O(X)$. For $N = \lfloor X \rfloor$, counting just multiples of the first powers of the primes in $N!$ gives
+\[
+ N \sum_{\ell \le N} \frac{\log\ell}{\ell}
+ \le \log(N!) + \theta(N).
+\]
+Adding the convergent series $\sum_\ell \log\ell / (\ell(\ell-1))$ proves the second estimate.
+
+\emph{Following surplus occurrences.} Write $U(v) = 1 + pv$ in $R$ for $v \in \F_p$, so that $U(v)U(w) = U(v+w)$. For a unit $a \in R^\times$ and an integer cut $0 \le b \le p-1$, consider the interval of integers $[b-p+1, b]$. Each $k \in K$ has a unique representative $t$ in that interval with $at \equiv k \pmod p$, and $t \neq 0$. Assign $k$ to the unique $v \in \F_p$ satisfying $atU(v) = k$ in $R$. Each position $v$ receives at least one point, since the interval multiplied by $aU(v)$ is a progression through zero. Thus $m = |K| - p \ge 0$.
+
+Subtract one from every multiplicity to obtain nonnegative counts of total mass $m$. As the cut decreases from $t$ to $t-1$ for $1 \le t \le p-1$, only the class $at \bmod p$ moves. The representative becomes $t - p = tU(-1/t)$, so the positions of its points shift by $+1/t$. At a singleton change, meaning that this class contains just one point of $K$, one unit of excess must move from its old to its new position, since the old position remains covered. During any consecutive block of singleton changes we can represent the excess by $m$ tokens: at each change move any token at the source to the destination and leave all others stationary.
+
+\emph{Choice of interval.} Write $B = p^{1/7}(\log p)^{-8/7}$, with natural logarithms. If the theorem fails, take a sequence of primes tending to infinity and admissible sets with $m = o(B)$. Put
+\[
+ Q = \lfloor p^{1/7}(\log p)^{6/7}\rfloor, \qquad
+ D_* = \frac{Q}{\log Q}, \qquad
+ L = \max\big\{100Q(m+1),\; \lceil Q^{19/10}\rceil\big\}.
+\]
+Since $\log Q \sim \frac{1}{7}\log p$, we have $D_*^2/Q = Q/(\log Q)^2 \sim 49B$ and $Q^7/(\log Q)^6 \sim 7^6 p$. Hence both $100Q(m+1) = o(QB) = o(D_*^2)$ and $\lceil Q^{19/10}\rceil = o(Q^2/(\log Q)^2) = o(D_*^2)$, giving $L = o(D_*^2)$. Factoring
+\[
+ \frac{QL^3}{p} = \left(\frac{L}{D_*^2}\right)^{\!3} \cdot \frac{Q^7}{p(\log Q)^6}
+\]
+shows that $QL^3 = o(p)$, since the first factor is $o(1)$ and the second tends to $7^6$. Moreover, $L(m+1) \le L^2/(100Q) = o(QL^3) = o(p)$. Use sufficiently large members of this sequence below. There are at most $m+1$ nonsingleton nonzero fibers since $|K| - (p-1) = m+1$. Each $x \in \{1,\dots,L\}$ excludes at most $m+1$ choices of $d \in \F_p^\times$ for which $dx$ indexes such a fiber. As $L(m+1) < p-1$, we may choose a common $d$ taking every $x \in \{1,\dots,L\}$ to a singleton fiber. Fix a lift of $d$ to $R^\times$ and write the unique point over $dx$ as $k_x = dxU(s_x)$; we keep this same lift of $d$ for every prime scale $q$ below. The case $m = 0$ is already impossible, since at $a = d$ even the change at $t = 1$ needs a token.
+
+\emph{Large prime factors.} At least $L/10$ of the integers $x \in [1, L]$ have a prime factor $P_x > Q^{3/2}$. Indeed, the contribution to $\log(L!)$ from primes $\ell \le Q^{3/2}$ is at most
+\[
+ L \sum_{\ell \le Q^{3/2}} \frac{\log\ell}{\ell - 1}
+ \le L\big((3/2)\log Q + O(1)\big),
+\]
+while $\log(L!) \ge L\log L - L$ by integration. Hence the remaining primes $\ell > Q^{3/2}$ contribute at least $L\big(\log L - (3/2)\log Q - O(1)\big)$ to $\log(L!)$. Each integer $x \in [1, L]$ divisible by some prime exceeding $Q^{3/2}$ contributes at most $\log L$, so the number of such integers is at least
+\[
+ L\!\left(1 - \frac{3\log Q}{2\log L} - O\!\left(\frac{1}{\log L}\right)\right).
+\]
+Since $\log L \ge (19/10)\log Q$, the limiting lower proportion is at least $1 - \frac{3/2}{19/10} = \frac{4}{19} > \frac{1}{10}$, so at least $L/10$ integers qualify once $p$ is sufficiently large. Call these integers qualifying sources. The prime $P_x$ is unique since $L < Q^2$ (so $x$ cannot be divisible by two primes exceeding $Q^{3/2}$, as their product would exceed $Q^3 > L$).
+
+\emph{Wrapped steps.} For each prime $\sqrt{Q} < q \le Q$, take the unit $a = qd \in R^\times$ (using the same fixed lift of $d$) and all blocks
+\[
+ qt = x + hp, \qquad 1 \le x \le L, \qquad 0 \le h < q
+\]
+as integer equalities. For every $x$ there is a unique such $h$ making $x + hp$ divisible by $q$, since $p$ is coprime to $q$. We have $0 < x + hp < qp$. For fixed $q, h$ the values of $t$ are precisely the consecutive integers satisfying
+\[
+ \lfloor hp/q \rfloor < t \le \lfloor (L + hp)/q \rfloor.
+\]
+Process them in decreasing order. Each change is a singleton change. Initialize the tokens at the actual excess counts at the start of each block independently. Since $at = qdt = d(x + hp) = dxU(h/x)$ in $R$, the source position for $x$ is $s_x - h/x$. Its destination is $s_x + (q - h)/x$ because $1/t = q/x$ in $\F_p$.
+
+Join consecutive moves of each token within the block by an edge $x \to y$. Thus $x > y$, $q \mid (x - y)$, and the token's destination at $x$ equals its next source at $y$. This gives
+\begin{equation}\label{eq:edge}
+ s_y - s_x = \frac{r}{x} + \frac{h}{y} \quad \text{in } \F_p, \qquad r = q - h.
+\end{equation}
+At fixed $q$ each vertex gives one event and hence at most one outgoing edge. At most $qm \le L/100$ events have no successor since each of the $q$ blocks loses at most $m$ last moves. Retain edges from qualifying sources only. Each prime scale supplies at least $9L/100$ such edges. Regard the sources and targets as two parts of a bipartite graph, each with at most $L$ vertices.
+
+\emph{Distinct labels.} For fixed $x$ and outgoing label $r$, all possible scales $q$ divide the positive integer $rp - x = q(p - t) < Qp$. Since $Qp \le Q^8$ eventually and the scales are distinct primes exceeding $\sqrt{Q}$, there are at most $16$ of them. Keep one edge per $(x, r)$. The number $E$ of remaining edges satisfies $E \gg LQ/\log Q$, since $\pi(Q) \gg Q/\log Q$ and there are at most $\sqrt{Q}$ smaller primes to exclude.
+
+On every such edge $P_x \nmid y$. Otherwise $q$ divides $(x - y)/P_x$ since $q < P_x$. But $0 < (x - y)/P_x < L/Q^{3/2} < \sqrt{Q}$, a contradiction. Two retained edges from $x$ to $y$ would have different outgoing labels $r, r'$. Subtracting~\eqref{eq:edge} would give
+\[
+ (r - r')y + (h - h')x \equiv 0 \pmod p.
+\]
+As $2QL < p$, this would be an integer equality. Reducing modulo $P_x$ contradicts $P_x \nmid y$ and $0 < |r - r'| < P_x$. Thus the graph is simple.
+
+\emph{Prime-Separated Four-Cycle.} With $D_* = Q/\log Q$ as above, the number of paths joining two distinct qualifying sources via a common target is, by Cauchy's inequality,
+\[
+ \sum_y \binom{\deg(y)}{2} \ge \frac{1}{2}(E^2/L - E) \gg L D_*^2.
+\]
+Those with $P_x = P_{x'}$ contribute at most $L^2 Q^{-3/2} Q$, since for each source $x$ there are at most $L/Q^{3/2}$ possible partners $x'$ sharing the prime factor $P_x$ and at most $Q$ targets of $x$ (one per outgoing label $1 \le r \le Q$). This is $o(L D_*^2)$ since $L = o(D_*^2)$. Even the total number of source pairs is at most $L^2 = o(L D_*^2)$. Two qualifying sources $x, x'$ with different chosen primes $P_x \neq P_{x'}$ therefore share two distinct targets $y, z$.
+
+Sum~\eqref{eq:edge} around this four-cycle $x \to y \leftarrow x' \to z \leftarrow x$, reversing the signs on edges traversed backwards. Explicitly, letting $x \to y$ and $x \to z$ carry labels $(r_1, h_1)$ and $(r_2, h_2)$ respectively, and letting $x' \to y$ and $x' \to z$ carry $(r_3, h_3)$ and $(r_4, h_4)$, combining
+\[
+ (s_y - s_x) - (s_y - s_{x'}) + (s_z - s_{x'}) - (s_z - s_x) = 0
+\]
+yields
+\[
+ \sum_{v \in \{x,x',y,z\}} \frac{a_v}{v} = 0 \quad \text{in } \F_p,
+\]
+with integer coefficients $a_x = r_1 - r_2$, $a_{x'} = r_4 - r_3$, $a_y = h_1 - h_3$, and $a_z = h_4 - h_2$, each of absolute value at most $Q$ (in particular, at most $2Q$). The four vertices are distinct integers since both targets are strictly smaller than both sources ($y, z < x, x'$). Because at most one edge was retained per pair $(x, r)$ and $y \neq z$, the two outgoing labels at $x$ are distinct elements $r_1, r_2 \in \{1,\dots,Q\}$, so $a_x = r_1 - r_2$ satisfies $0 < |a_x| < Q < P_x$. Multiply by $xx'yz$. The resulting integer
+\[
+ a_x x' y z + a_{x'} x y z + a_y x x' z + a_z x x' y
+\]
+is divisible by $p$ and has absolute value at most $8QL^3 < p$, hence equals $0$ in $\Z$. Reducing modulo $P_x$ annihilates the last three terms (since $P_x \mid x$) and leaves $a_x x' y z \equiv 0 \pmod{P_x}$. Neither target $y, z$ is divisible by $P_x$, and $x'$ cannot be divisible by two distinct primes exceeding $Q^{3/2}$ since $x' \le L < Q^2$. Finally $0 < |a_x| < P_x$. This contradiction proves Theorem~\ref{thm:pinning_power}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:majority}]
+Let $c > 0$ and $p_0$ be as in Theorem~\ref{thm:pinning_power}, and put $B = p^{1/7}(\log p)^{-8/7}$. Choose $p_1 \ge \max(p_0, 3)$ large enough that $cB \ge 8$ for all primes $p \ge p_1$, and let $p \ge p_1$. Suppose the specified fiber $H_r$ contains $h_r = p - s > p/2$ points of $H$, where $1 \le s < p/2$ (since $H$ is fiber-free). By Corollary~\ref{cor:large} and Theorem~\ref{thm:pinning_power} (translating a missing point of $r + p\Z/p^2\Z$ to $0$ and discarding all points in the zero fiber yields a set $K \subseteq (\Z/p^2\Z)^\times$ meeting every nonzero fiber and every unit-step $p$-AP through $0$), we have
+\[
+ |H| - 2p \ge M(p) - s \ge cB - s.
+\]
+On the other hand, since $h_r = p - s > p/2$, we have $|H_r| + |H_r - d| = 2(p - s) > p$ for every $d \in \F_p^\times$, so $H_r \cap (H_r - d) \neq \emptyset$ and hence $k_r \ge 1$. The positive-intersection case of Theorem~\ref{thm:stability}(1) therefore yields
+\[
+ |H| - 2p \ge \left\lceil \frac{(p-s)s}{p-1} \right\rceil - 1 \ge \frac{s}{2} - 1,
+\]
+since $(p - s)/(p - 1) > (p/2)/(p - 1) > 1/2$. Taking one third of the first bound and two thirds of the second gives
+\[
+ |H| - 2p \ge \frac{cB - 2}{3} \ge \frac{c}{4}\, B
+\]
+because $cB \ge 8$, proving Corollary~\ref{cor:majority} with $c' = c/4$.
+\end{proof}
+
 \section{Explicit Finite Examples and Open Questions}\label{sec:finite}
 For primes $p \ge 5$, let $f(p)$ denote the minimum size of a fiber-free $p$-AP hitting set in $\Z/p^2\Z$.
 
@@ -755,7 +885,7 @@ Theorems~\ref{thm:gap}, \ref{thm:upper3p4}, and~\ref{thm:upper_asymp} together w
 \[
 2p + 2 \le f(p) \le 3p - 3 - \left\lfloor \frac{\ln p}{40\ln\ln p} \right\rfloor
 \]
-for all sufficiently large primes $p$. Lifting the unconditional lower bound from $2p+1$ to $2p+2$ over the full prime range (in particular, for every prime $p \ge 11$ or $p \ge 5$) remains open; by Theorem~\ref{thm:elim}, for $p \ge 11$ this reduces to strengthening the single-point pinning bound (Theorem~\ref{thm:pinning}) from $|K| \ge p+2$ to $|K| \ge p+3$ and establishing the corresponding two-point pinning bound $|K| \ge p+4$, where the two-point pinning condition requires $K \subseteq (\Z/p^2\Z)\setminus p\Z/p^2\Z$ (with $1 \le h_x \le p-1$ for all $x \neq 0$) to meet every unit-step $p$-AP passing through \emph{either} of two specified distinct omitted points of $p\Z/p^2\Z$ (a unit-step $p$-AP visits each fiber once, so it cannot contain both). More broadly, while Corollary~\ref{cor:large} yields a growing excess above $2p$ for nearly full fibers of fixed deficit $s$, Corollary~\ref{cor:all} does not establish a growing excess above $2p$ for unrestricted fiber-free hitting sets (leaving open the case of many small fibers at larger sizes), and determining the true asymptotic behavior of $f(p)$---in particular, whether $f(p) = (2 + o(1))p$, $(3 - o(1))p$, or an intermediate linear rate---remains open. Via Proposition~\ref{prop:fourier}, sharp pinning bounds for small primes are closely tied to lower-tail estimates on the averaged primitive character sum $\mu(\chi)$ over $(\Z/p^2\Z)^\times$.
+for all sufficiently large primes $p$. Lifting the unconditional lower bound from $2p+1$ to $2p+2$ over the full prime range (in particular, for every prime $p \ge 11$ or $p \ge 5$) remains open; by Theorem~\ref{thm:elim}, for $p \ge 11$ this reduces to strengthening the single-point pinning bound (Theorem~\ref{thm:pinning}) from $|K| \ge p+2$ to $|K| \ge p+3$ and establishing the corresponding two-point pinning bound $|K| \ge p+4$, where the two-point pinning condition requires $K \subseteq (\Z/p^2\Z)\setminus p\Z/p^2\Z$ (with $1 \le h_x \le p-1$ for all $x \neq 0$) to meet every unit-step $p$-AP passing through \emph{either} of two specified distinct omitted points of $p\Z/p^2\Z$ (a unit-step $p$-AP visits each fiber once, so it cannot contain both). More broadly, while Theorem~\ref{thm:pinning_power} and Corollary~\ref{cor:majority} establish a power lower bound $c' p^{1/7}(\log p)^{-8/7}$ on the excess above $2p$ whenever some fiber contains more than $p/2$ points of $H$ (for all sufficiently large primes $p$), neither Corollary~\ref{cor:all} nor Corollary~\ref{cor:majority} establishes a growing excess above $2p$ when every fiber has size at most $p/2$. Closing this small-fiber regime, sharpening the single-point pinning exponent $1/7$, and determining the true asymptotic behavior of $f(p)$---in particular, whether $f(p) = (2 + o(1))p$, $(3 - o(1))p$, or an intermediate linear rate---remain open. Via Proposition~\ref{prop:fourier}, sharp pinning bounds for small primes are closely tied to lower-tail estimates on the averaged primitive character sum $\mu(\chi)$ over $(\Z/p^2\Z)^\times$.
 \end{remark}
 
 \section*{Acknowledgments}
