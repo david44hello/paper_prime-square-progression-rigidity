@@ -46,23 +46,24 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Halbeisen and Halbeisen (2005) proved that a subset of $\mathbb{Z}/p^2\mathbb{Z}$ containing no $p$-term arithmetic progression of nonzero step has size at most $(p-1)^2$ for every prime $p$. We classify and count all sets attaining this bound: each omits one full residue class modulo $p$ and exactly one point from each of the remaining $p-1$ classes, giving exactly $p^p$ maximum sets. Every set of this kind within one point of the maximum omits a residue class modulo $p$, and for sufficiently large primes the same holds within two points. The proof introduces the Carry-Shift Field Sum over $\mathbb{F}_p^2$ together with a formal derivative identity.
+Halbeisen and Halbeisen (2005) proved that a subset of $\mathbb{Z}/p^2\mathbb{Z}$ containing no $p$-term arithmetic progression of nonzero step has size at most $(p-1)^2$ for every prime $p$. Using the Carry-Shift Field Sum over $\mathbb{F}_p^2$ and a formal derivative identity, we classify and count all sets attaining this bound: each omits one full residue class modulo $p$ and one point from each remaining class, giving $p^p$ maximum sets. Every $p$-term progression-free subset of $\mathbb{Z}/p^2\mathbb{Z}$ within one point of the maximum omits a residue class modulo $p$, and for every prime $p \ge 120000$ the same holds within two points.
 
-For every odd prime $p$ and any hitting set $H \subseteq \mathbb{Z}/p^2\mathbb{Z}$ meeting every $p$-term arithmetic progression of nonzero step while containing no full residue class modulo $p$, we prove a carry-intersection stability bound in terms of the intersections of a fiber with its translates. For single-point pinning by a unit set $K \subseteq (\mathbb{Z}/p^2\mathbb{Z})^\times$ meeting every unit-step $p$-term progression through $0$, we prove $|K| \ge p+2$ for every prime $p \ge 5$ under $1 \le |K \cap (x + p\mathbb{Z}/p^2\mathbb{Z})| \le p-1$ ($x \in \mathbb{F}_p^\times$) and give a multiplicative covering formulation with a Parseval bound. Allowing full nonzero fibers as well (provided $K$ meets every nonzero residue class modulo $p$), we establish an explicit finite inequality yielding the subpolynomial excess $|K| - p \ge \exp((1/2 - o(1))\sqrt{\log p\,\log\log p})$ via a Surplus Token Graph across multiple step classes, and strengthen this asymptotically to the power lower bound $|K| \ge p + c\, p^{1/7}(\log p)^{-8/7}$ for an absolute constant $c > 0$ and all sufficiently large primes $p$ via a Prime-Separated Four-Cycle in a bipartite graph of wrapped prime-scale moves.
+For any fiber-free hitting set $H \subseteq \mathbb{Z}/p^2\mathbb{Z}$ meeting every $p$-term progression of nonzero step while containing no full class modulo $p$, we prove carry-intersection stability bounds for every odd prime $p$. For single-point pinning by a unit set $K \subseteq (\mathbb{Z}/p^2\mathbb{Z})^\times$ meeting every unit-step $p$-term progression through $0$, we prove $|K| \ge p+2$ for $p \ge 5$ (with $1$ to $p-1$ points per nonzero class) and a multiplicative Parseval bound; allowing full fibers when every nonzero class is occupied, we obtain an explicit finite inequality giving excess $\exp((1/2 - o(1))\sqrt{\log p\,\log\log p})$ via a Surplus Token Graph, and asymptotically $|K| \ge p + c\, p^{1/7}(\log p)^{-8/7}$ (for an absolute constant $c > 0$ and large $p$) via a Prime-Separated Four-Cycle. Strengthening this via Nearest Hit Pairs, we prove for every prime $p$ that a unit set $K$ with $|K| < p + \sqrt{p}/1000$ pins zero (allowing empty classes) if and only if it contains a full nonzero class, giving $|K| \ge p + \sqrt{p}/1000$ ($p \ge 3$) when all nonzero classes are occupied.
 
-Combining carry-intersection stability, single-point pinning, and Wilson's theorem yields the unconditional gap $|H| \ge 2p+1$ for every prime $p \ge 5$, while no fiber-free hitting set exists at $p=3$. Consequently, in any $p$-term progression-free subset of $\mathbb{Z}/p^3\mathbb{Z}$, every $p$-coset slice of size $(p-1)^2$ or $(p-1)^2 - 1$ omits an entire residue class modulo $p^2$. For $p \ge 11$, a polynomial-derivative argument forces any fiber-free hitting set of size $2p+1$ to have a fiber of size $p-1$ or $p-2$; combined with the growing pinning excess, this improves the unconditional fiber-free bound to $|H| \ge 2p+2$ (equivalently, at most $(p-1)^2 - 3$ points in any progression-free set meeting every residue class modulo $p$) for all sufficiently large primes $p$. Moreover, combining the power pinning lower bound with carry-intersection stability shows that every fiber-free $p$-term progression hitting set $H \subseteq \mathbb{Z}/p^2\mathbb{Z}$ occupying more than $p/2$ points of at least one residue class modulo $p$ satisfies $|H| \ge 2p + c'\, p^{1/7}(\log p)^{-8/7}$ for an absolute constant $c' > 0$ and all sufficiently large primes $p$.
+Combining stability, pinning, and Wilson's theorem gives $|H| \ge 2p+1$ for all $p \ge 5$ (no fiber-free set exists at $p=3$), forcing every $p$-coset slice of size $(p-1)^2$ or $(p-1)^2 - 1$ in a $p$-term progression-free subset of $\mathbb{Z}/p^3\mathbb{Z}$ to omit a $p^2$-coset. Polynomial-derivative elimination ($p \ge 11$) forces $|H| = 2p+1$ to have a fiber of size $p-1$ or $p-2$, giving $|H| \ge 2p+2$ asymptotically and, by counting repeated rational representations directly, for all $p \ge 120000$. With a fiber containing more than $p/2$ points of $H$, we prove $|H| \ge 2p + \sqrt{p}/5000$ for all $p \ge 5$ and $|H| \ge 2p+3$ for all $p \ge 120000$. Without a majority, for $p \ge 120000$ we establish a sufficient carry-moment criterion for $|H| \ge 2p+3$ combining Test~A with either $p > 2^{681}+37$ (via binary carries) or Test~B (via Opposite Columns), sharpened to Test~A with either $p > 2^{595}+37$ or $596$ disjoint full-rank groups (with all odd moments $c_j \neq 0$); finite field arithmetic checks both tests at $p = 125441$ ($|H| \ge 250885$), while general $2p+3$ ($p \ge 120000$) and growing excess in the all-small regime remain open.
 
-In the opposite direction, we construct fiber-free hitting sets of size $12$ for $p=5$, size $3p-4$ for every prime $p \ge 7$, and size $3p - 3 - \lfloor \frac{\ln p}{40\ln\ln p} \rfloor$ for all sufficiently large primes $p$. All proofs are purely mathematical, requiring no computer-assisted search or enumeration.\footnotemark[2]
+Conversely, we construct fiber-free hitting sets of size $12$ ($p=5$), $3p-4$ ($p \ge 7$), and $3p - 3 - \lfloor \frac{\ln p}{40\ln\ln p} \rfloor$ (large $p$). All general theorems are proved purely mathematically; only the single instance $p = 125441$ uses the finite exact field-arithmetic check specified in full in Subsection~10.5.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QKLHM.JTDQL}{mathpreprints.org/QKLHM.JTDQL} and \href{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2027-01-01, 09:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25862497}{doi:10.5281/zenodo.25862497} (latest \href{https://doi.org/10.5281/zenodo.25862496}{25862496}) \textperiodcentered{} \href{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/v1}{GitHub v1}
 \item \textbf{2027-01-01, 13:30 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25867438}{doi:10.5281/zenodo.25867438} (latest \href{https://doi.org/10.5281/zenodo.25862496}{25862496}) \textperiodcentered{} \href{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/v2}{GitHub v2}
+\item \textbf{2027-01-02, 00:38 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25884782}{doi:10.5281/zenodo.25884782} (latest \href{https://doi.org/10.5281/zenodo.25862496}{25862496}) \textperiodcentered{} \href{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/v3}{GitHub v3}
 \end{itemize}}
 \footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_prime-square-progression-rigidity/tree/main/lean}}
 \setcounter{footnote}{2}
 
-\section{Introduction and Main Results}
+\section{Introduction and Main Results}\label{sec:intro}
 
 For integers $n \ge 2$ and $k \ge 2$, let $\alpha(n,k)$ denote the maximum size of a subset $A \subseteq \Z/n\Z$ containing no $k$-term arithmetic progression $a, a+D, \dots, a+(k-1)D$ of nonzero step $D \in (\Z/n\Z)\setminus\{0\}$ (all nonzero steps are forbidden, including multiples of $p$ when $n = p^j$). Halbeisen and Halbeisen~\cite[Corollary~2.4, Theorem~2.5, Proposition~2.7]{HH} proved that $\alpha(p^j,p) \ge (p-1)^j$ for every prime $p$ and $j \ge 1$, determined the exact prime-square value $\alpha(p^2,p) = (p-1)^2$ for every prime $p$, proved $\alpha(27,3) = 8$, and asked~\cite[\S3, p.~123]{HH} whether $\alpha(p^3,p) = (p-1)^3$ for every prime $p > 3$. The $p = 5$ case of that prime-cube question was settled computationally in a companion paper~\cite{Goel26}; the present paper is independent and develops a purely theoretical classification and stability theory in $\Z/p^2\Z$ for all primes $p$, yielding a structural coset-slice consequence in $\Z/p^3\Z$. Yang~\cite[Corollary~3.2, Theorem~3.3]{Y} (crediting Berglund for the odd prime-square case) showed that the standard base-$p$ digit-avoiding construction of size $(p-1)^j$ is maximal under inclusion (for odd primes $p$, with $p=2$ immediate).
 
@@ -211,7 +212,7 @@ For all sufficiently large primes $p$, every fiber-free $p$-AP hitting set $H \s
 Equivalently, every $p$-AP-free subset $A \subseteq \Z/p^2\Z$ meeting every $p$-coset satisfies $|A| \le (p-1)^2 - 3$.
 \end{corollary}
 
-Finally, we construct fiber-free $p$-AP hitting sets establishing an explicit upper bound for all primes $p \ge 5$ and a greedy construction beating the linear $3p-4$ barrier asymptotically.
+In the opposite direction, we construct fiber-free $p$-AP hitting sets establishing an explicit upper bound for all primes $p \ge 5$ and a greedy construction beating the linear $3p-4$ barrier asymptotically.
 
 \begin{theorem}[Explicit prime-inverse upper bound]\label{thm:upper3p4}
 For every prime $p \ge 7$, there exists an explicit fiber-free $p$-AP hitting set $H \subseteq \Z/p^2\Z$ of size
@@ -228,7 +229,7 @@ For every sufficiently large prime $p$, there exists a fiber-free $p$-AP hitting
 \]
 \end{theorem}
 
-Strengthening the asymptotic single-point pinning lower bound of Theorem~\ref{thm:pinning_grow} from subpolynomial to polynomial order in $p$, our final main theorem and corollary establish a power lower bound on the pinning excess and deduce a matching power stability gap above $2p$ whenever a fiber-free hitting set occupies more than half of some residue class modulo $p$.
+Strengthening the asymptotic single-point pinning lower bound of Theorem~\ref{thm:pinning_grow} from subpolynomial to polynomial order in $p$, our next theorem and corollary establish a power lower bound on the pinning excess and deduce a matching power stability gap above $2p$ whenever a fiber-free hitting set occupies more than half of some residue class modulo $p$.
 
 \begin{theorem}[Power lower bound for single-point pinning]\label{thm:pinning_power}
 There exist absolute constants $c > 0$ and $p_0$ such that for every prime $p \ge p_0$, if $K \subseteq (\Z/p^2\Z)^\times$ meets every nonzero residue class modulo $p$ and every $p$-term arithmetic progression of unit step containing $0$, then
@@ -247,10 +248,77 @@ There exist absolute constants $c' > 0$ and $p_1$ such that for every prime $p \
 \]
 \end{corollary}
 
-Corollary~\ref{cor:majority} does not claim a growing excess when every fiber satisfies $h_x \le p/2$; in that unrestricted small-fiber regime, Corollary~\ref{cor:all} remains the strongest general lower bound ($|H| \ge 2p+2$ for all sufficiently large primes $p$).
+Corollary~\ref{cor:majority} does not claim a growing excess when every fiber satisfies $h_x \le p/2$; in that unrestricted small-fiber regime, Corollary~\ref{cor:all} (and Theorem~\ref{thm:carry_criterion}(1) explicitly for $p \ge 120000$) gives $|H| \ge 2p+2$.
+
+We next strengthen the single-point pinning lower bound of Theorem~\ref{thm:pinning_power} to an explicit square-root bound valid for every prime $p$, replacing the hypothesis that every nonzero fiber is occupied with the assumption that $K$ contains no full nonzero fiber (and retaining the bound for every prime $p \ge 3$ when all nonzero fibers are occupied). Say that a set of units $K \subseteq (\Z/p^2\Z)^\times$ \emph{pins zero} if $K$ meets every unit-step $p$-term arithmetic progression containing $0$. (Keeping $K$ inside the units $(\Z/p^2\Z)^\times$ is essential, since $\{0\}$ alone would otherwise meet every progression through $0$.)
+
+\begin{theorem}[Square-root pinning characterization]\label{thm:pinning_sqrt}
+For every prime $p$, if $K \subseteq (\Z/p^2\Z)^\times$ pins zero and contains no full nonzero fiber, then
+\[
+ |K| \ge p + \frac{\sqrt{p}}{1000}.
+\]
+\end{theorem}
+
+Since any single full nonzero fiber pins zero, Theorem~\ref{thm:pinning_sqrt} characterizes zero-pinning among unit sets of size strictly below $p + \sqrt{p}/1000$: such a set pins zero if and only if it contains a full nonzero fiber, even when some other nonzero fibers are empty. When $K \subseteq (\Z/p^2\Z)^\times$ pins zero and meets every nonzero fiber, the same lower bound $|K| \ge p + \sqrt{p}/1000$ holds for every prime $p \ge 3$ (if a full nonzero fiber is present then $|K| \ge p + (p-2) = 2p-2 \ge p + \sqrt{p}/1000$, and otherwise Theorem~\ref{thm:pinning_sqrt} applies). This strengthens the asymptotic growth rate of Theorem~\ref{thm:pinning_power} with explicit constants and prime range, while Theorem~\ref{thm:pinning} remains stronger for small primes and Theorem~\ref{thm:pinning_grow} retains the explicit finite inequality~\eqref{eq:finite}. Theorem~\ref{thm:pinning_sqrt} is proved self-containedly in Section~\ref{sec:sqrt_pinning} by a method we call \emph{Nearest Hit Pairs}.
+
+\begin{corollary}[Square-root stability gap with a majority fiber]\label{cor:majority_sqrt}
+For every prime $p \ge 5$, if $H \subseteq \Z/p^2\Z$ is a fiber-free $p$-AP hitting set containing more than $p/2$ points in some fiber, then
+\[
+ |H| \ge 2p + \frac{\sqrt{p}}{5000}.
+\]
+\end{corollary}
+
+Corollary~\ref{cor:majority_sqrt} strengthens the growth rate of Corollary~\ref{cor:majority} for all primes $p \ge 5$ (while earlier integer bounds can be stronger for smaller primes). A growing excess above $2p$ when every fiber contains at most $p/2$ points of $H$ remains open.
+
+We also refine the nearest-hit pair counts directly for a fixed excess to obtain an explicit prime range $p \ge 120000$ for $|H| \ge 2p+2$ (making Corollary~\ref{cor:all} explicit) and for majority $|H| \ge 2p+3$, together with a sufficient carry-moment criterion for $|H| \ge 2p+3$ without any majority assumption. To state this criterion self-containedly, fix a prime $p \ge 120000$, write $N := (p-1)/2$, fix a generator $g$ of $\F_p^\times$, and write $[x] \in \{0,1,\dots,p-1\}$ for the standard integer representative of $x \in \F_p$. All matrices, moments, and tests below are over $\F_p$. For odd $3 \le j \le p-2$, define the carry moment
+\[
+ c_j := \frac{\sum_{k=1}^{p-1} k^{-j} \lfloor k[g]/p \rfloor}{g^j - g} \in \F_p,
+\]
+where the denominator is nonzero since $g$ is a generator and $3 \le j \le p-2$ (and $c_j$ is independent of the choice of generator $g$, as shown in Subsection~\ref{subsec:carry_moments}). For odd $a \in \{3,5,7,9\}$, define the $4 \times 4$ Hankel determinant
+\[
+ D_a := \det(c_{a+2b+2d})_{0 \le b,d < 4} \in \F_p.
+\]
+For $2 \le t \le 15$, odd $j \ge 3$, and odd $a \in \{3,5,7,9\}$, let
+\[
+ b_t(j) := \binom{j-1}{t-1} - t^{-1}\binom{j-3}{t-3},
+ \qquad
+ L_{a,t}(Z) := \det\big(c_j(2Z - b_t(j))\big)_{j = a+2b+2d,\; 0 \le b,d < 4} \in \F_p[Z],
+\]
+with out-of-range binomial coefficients equal to $0$, and let $a_t$ be the least odd integer at least $\max(5, t-6)$.
+
+\begin{itemize}
+\item \textbf{Test A.} Require $D_3 \neq 0$ and, for each $2 \le t \le 15$, require $L_{3,t}(Z)$ and $L_{a_t,t}(Z)$ to be coprime in $\F_p[Z]$. (Here $L_{3,t}$ has degree $4$ with leading coefficient $16D_3$, and only $c_3, c_5, \dots, c_{21}$ are used.)
+\item \textbf{Test B.} Require every $c_j \neq 0$ (odd $3 \le j \le p-2$). Define the even function
+\[
+ K(z) := \sum_{i=1}^{N-1} \frac{z^{2i}}{c_{2i+1}} \in \F_p \qquad (z \in \F_p^\times).
+\]
+For each $\lambda \in \F_p \setminus \{0,1\}$, choose one representative from each sign class modulo $\{\pm 1\}$ in $\{1, \lambda, 1-\lambda\}$, forming a subset $S_\lambda \subseteq \F_p^\times$ of size $s = |S_\lambda| \in \{2,3\}$, and consider the row vectors
+\[
+ \big(1,\, (K(az))_{a \in S_\lambda}\big) \in \F_p^{1+s}
+ \qquad (z \in \F_p^\times/\{\pm 1\}).
+\]
+Require at least $682$ pairwise disjoint groups of rows of full column rank for each $\lambda \in \F_p \setminus \{0,1\}$ (the groups may depend on $\lambda$).
+\end{itemize}
+
+\begin{theorem}[Explicit $2p+2$ bound and carry-moment criterion for $2p+3$]\label{thm:carry_criterion}
+Let $p \ge 120000$ be prime, and let $H \subseteq \Z/p^2\Z$ be a fiber-free $p$-AP hitting set.
+\begin{enumerate}
+\item We have $|H| \ge 2p+2$. If some fiber satisfies $h_x > p/2$, then $|H| \ge 2p+3$.
+\item Under Test~A, if $|H| = 2p+2$, then at most $682$ fibers---and more sharply at most $596$ fibers---have occupancy different from $2$.
+\item If Test~A holds and either $p > 2^{681} + 37$ or Test~B holds, then $|H| \ge 2p+3$. More sharply, under Test~A it suffices that either $p > 2^{595} + 37$, or that every $c_j \neq 0$ (odd $3 \le j \le p-2$) and at least $596$ pairwise disjoint groups of the row vectors of Test~B of full column rank exist for each $\lambda \in \F_p \setminus \{0,1\}$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:carry_criterion} requires no computation. In the majority case, it does not improve Corollary~\ref{cor:majority_sqrt} for arbitrarily large $p$, but retaining one representation per reduced fraction directly sharpens the finite range for fixed excess. For the single prime $p = 125441$, a finite exact field-arithmetic verification of both tests (using the original, stronger $682$-group requirement of Test~B) yields the following instance.
+
+\begin{corollary}[Finite verification at $p = 125441$]\label{cor:p125441}
+For $p = 125441$, every fiber-free $p$-AP hitting set $H \subseteq \Z/p^2\Z$ satisfies $|H| \ge 2p+3 = 250885$.
+\end{corollary}
+
+We make no assertion regarding the frequency of primes passing Test~A or Test~B, optimality of $2p+3$, or an unconditional $2p+3$ lower bound; the general question whether $|H| \ge 2p+3$ holds for all primes $p \ge 120000$ remains open.
 
 \paragraph{Methodological scope.}
-Sections~\ref{sec:fieldsum}--\ref{sec:power} prove the stated results without computer-assisted search or enumeration. The asymptotic upper bound uses the prime-number estimates of Rosser and Schoenfeld~\cite{RS}. Section~\ref{sec:power} uses only self-contained elementary prime estimates. Section~\ref{sec:finite} gives finite certificates at $p=29$ and $p=31$ that can be checked by direct arithmetic.
+Sections~\ref{sec:fieldsum}--\ref{sec:carry_criterion} (excluding Subsection~\ref{sec:carry_example}) prove all general theorems (Theorems~\ref{thm:rigidity}--\ref{thm:carry_criterion}, Proposition~\ref{prop:fourier}, and Corollaries~\ref{cor:p3}--\ref{cor:majority_sqrt}) purely mathematically without computer-assisted search or enumeration. The asymptotic upper bound uses the prime-number estimates of Rosser and Schoenfeld~\cite{RS}. Sections~\ref{sec:power} and~\ref{sec:sqrt_pinning} use only self-contained elementary prime estimates. Subsection~\ref{sec:carry_example} proves Corollary~\ref{cor:p125441} at the single prime $p = 125441$ by a finite exact field-arithmetic computation specified in full so that a reader can rerun both tests directly without enumerating hitting sets. Section~\ref{sec:finite} gives finite certificates at $p=29$ and $p=31$ verifiable by direct arithmetic and summarizes open problems.
 
 \section{Idea of the Proof}
 
@@ -267,6 +335,12 @@ In the single-point pinning problem (where $K \subseteq (\Z/p^2\Z)^\times$ meets
 
 \paragraph{Prime-Separated Four-Cycle and power pinning bound (Theorem~\ref{thm:pinning_power}, Corollary~\ref{cor:majority}).}
 Put $B = p^{1/7}(\log p)^{-8/7}$. To strengthen the single-point pinning excess from subpolynomial order to $cB$, we argue by contradiction with $m = o(B)$ and choose $Q$ and $L$ afresh as in Section~\ref{sec:power}. Retaining the Surplus Token Graph mechanism of tracking moving excess tokens across singleton fibers, we extract a structured cycle that we call the \emph{Prime-Separated Four-Cycle}. Working on the single short interval $[1, L]$ of singleton fibers under one fixed lift $d \in (\Z/p^2\Z)^\times$, we process all wrapped blocks $qt = x + hp$ ($0 \le h < q$) across all prime scales $\sqrt{Q} < q \le Q$ and retain only edges leaving qualifying sources $x \in [1, L]$ divisible by a unique large prime $P_x > Q^{3/2}$. This divisibility forces $P_x \nmid y$ on every edge $x \to y$, ensures that keeping one edge per source-label pair $(x, r)$ ($r = q - h$) yields a simple bipartite graph, and leaves enough edges that Cauchy's inequality produces a four-cycle between two qualifying sources $x, x'$ with \emph{distinct} large primes $P_x \neq P_{x'}$ sharing two distinct targets $y, z$. Summing the edge equations around this four-cycle gives a four-term reciprocal relation in $\F_p$ whose coefficient at $x$ is the nonzero difference of two distinct outgoing labels. After clearing denominators by $xx'yz$, the numerator has absolute value at most $8QL^3 < p$, so it vanishes in $\Z$; reducing modulo $P_x$ annihilates every term except the one from $x$, giving a contradiction (Theorem~\ref{thm:pinning_power}). For a fiber-free hitting set $H$ with a fiber of size $p - s > p/2$, balancing the pinning bound $|H| - 2p \ge cB - s$ (from Corollary~\ref{cor:large} and Theorem~\ref{thm:pinning_power}) against the positive-intersection bound $|H| - 2p \ge s/2 - 1$ (from Theorem~\ref{thm:stability}(1)) eliminates $s$ and yields Corollary~\ref{cor:majority}.
+
+\paragraph{Nearest Hit Pairs (Theorem~\ref{thm:pinning_sqrt}, Corollary~\ref{cor:majority_sqrt}).}
+To reach the explicit square-root threshold $m < \sqrt{p}/1000$ without assuming every nonzero fiber is occupied, we first show via a single-slide counting lemma (Lemma~\ref{lem:fiber}) that every fiber satisfies $h(p-h) \le m(p-1)$, and rule out any large incomplete fiber ($h > p/2$) by constructing progressions indexed by primes $q \in (p/2, p)$ through a missing point $a$ of that fiber that are pairwise disjoint outside $\{0, a\}$, using a self-contained Chebyshev lower bound on $\theta(2N) - \theta(N)$. With every fiber of size at most $2m$, we apply a method we call \emph{Nearest Hit Pairs}, comparing two ways of producing ordered pairs in $K^2$ from the nearest positive and negative hits $x_D, y_D$ at unit steps $D$ with small gap $g_D = p - x_D - y_D \le G = 32m$. First, after excluding steps with $g_E = 0$, pairs $(x_E E, -y_E E)$ with $1 \le g_E \le G$ on opposite sides of zero recover $x_E/(p - g_E) \bmod p^2$ and cover all but fewer than $0.08p^2$ pairs of $K^2$ after excluding a sparse set $Z$ of numerators with reduced denominator at most $4G$ (Lemmas~\ref{lem:fractions} and~\ref{lem:first}). Second, restricting to steps $D$ with even $x_D \ge p/4$ forces $x_{2D} = x_D/2$, so after excluding $B = p$ the negative hits at $D$ and $2D$ yield more than $0.26p^2$ distinct pairs $(-y_D D, -(y_D + B)D)$ with $B = p + g_D - 2g_{2D} \neq p$. Every pair common to both families satisfies (writing $y = y_D$, $a = x_E$, and $i = g_E$) $y(p-i) + Ba \equiv 0 \pmod{p^2}$ with positive left-hand side strictly below $2p^2$, forcing exact equality $y(p-i) + Ba = p^2$; since $\gcd(p-i, B) = 1$, each $(B, i)$ determines $y$ uniquely, capping common pairs at $3nG^2 < 0.004p^2$ and contradicting the overlap $> 0.18p^2$. Combining Theorem~\ref{thm:pinning_sqrt} with Theorem~\ref{thm:stability}(1) and Theorem~\ref{thm:gap} yields Corollary~\ref{cor:majority_sqrt}.
+
+\paragraph{Repeated-representation refinement and Opposite Columns (Theorem~\ref{thm:carry_criterion}, Corollary~\ref{cor:p125441}).}
+For a fixed excess $m \le 5$ in the majority reduction, instead of discarding all numerators with small reduced denominators, we keep one allowed representation per reduced fraction and charge at most $n L(L+1)/2$ collisions over a denominator interval of length $L$. This directly sharpens the Nearest Hit Pairs contradiction to every prime $p \ge 120000$, establishing $|H| \ge 2p+3$ in the majority case and hence $|H| \ge 2p+2$ unconditionally via Theorems~\ref{thm:gap} and~\ref{thm:elim}. To exclude $|H| = 2p+2$ without a majority, we extend the punctured field-sum method to every triple ($h_r = 3$) and quadruple ($h_r = 4$) column: summing $P_k$ (or $-AP_k$ at a quadruple) over $\F_p^2$ produces a field sum $F(k)$ supported on at most $3$ difference classes up to sign (at most $2$ at a quadruple), so the odd moments $c_j M_j$ are linear combinations of at most $3$ (resp.\ $2$) geometric progressions and all $4 \times 4$ Hankel-shifted moment matrices are singular. Under Test~A, the determinant polynomial bounds quadruples ($w \le 36$, and $2w \le 36$ by double roots), while a padded Sylvester resultant in $Y = C - X$ at the first nonzero moment $\mu_t$ bounds triples ($v \le 288$, sharpened to $v \le 272$), capping the number of non-double fibers $u + v + w$ at $682$ (sharpened to $596$). Two routes then close the exclusion: a binary-carry difference identity over $k, bk, (b+1)k$ forces $p - 37 \le 2^{u+v+w-1}$, while a second argument we call \emph{Opposite Columns} compares weighted fiber terms on opposite sides of the deleted column via $Y(y) = y(f_y - f_{-y})$ and the odd-moment transform $K(z)$, showing that $Y$ takes a constant value ($4C \neq 0$ at a triple, $0$ at a quadruple) outside at most $681$ (sharpened to $595$) sign classes; Test~B's disjoint full-rank groups then force $C = 0$ (no triples) and $M_3 = 0$ (at most $3$ quadruples), contradicting the binary-carry bound. Both tests are verified directly by exact field arithmetic at $p = 125441$ (Corollary~\ref{cor:p125441}).
 
 \paragraph{Upper-bound constructions (Theorems~\ref{thm:upper3p4}--\ref{thm:upper_asymp}).}
 In the single-omission construction at $p \ge 7$ (Theorem~\ref{thm:upper3p4}), omitting only $0$ in fiber $0$ and $1$ in fiber $1$ forces any avoiding unit-step progression $P$---after reversing $P$ if necessary---to contain $0$ before $1$ at some separation $t \in \{1,\dots,p-1\}$. Placing prime inverses $q^{-1} \bmod p^2$ in distinct fibers handles all $2 \le t \le p-1$, while two dedicated points ($x_4$ and $-1 \bmod p^2$) handle $t = 1$, giving size $3p-4$ (with an explicit variant of size $12$ at $p=5$). In the multi-omission construction for large $p$ (Theorem~\ref{thm:upper_asymp}), we omit $0$ in fiber $0$ and $s$ points $1 + pa_j$ in fiber $1$, so each placed lift depends on the omitted point $1 + pa_j$: $2s$ reserved fibers cover all small steps $1 \le t \le \lfloor p/(2s+1)\rfloor$, while a greedy assignment over primes $q > Y$ and $Y$-smooth integers---shown collision-free by Rankin's trick and Rosser--Schoenfeld bounds---covers the remaining steps and shaves $\lfloor \frac{\ln p}{40\ln\ln p}\rfloor$ off $3p-3$.
@@ -857,6 +931,365 @@ since $(p - s)/(p - 1) > (p/2)/(p - 1) > 1/2$. Taking one third of the first bou
 because $cB \ge 8$, proving Corollary~\ref{cor:majority} with $c' = c/4$.
 \end{proof}
 
+\section{Square-Root Pinning via Nearest Hit Pairs}\label{sec:sqrt_pinning}
+
+In this section we prove Theorem~\ref{thm:pinning_sqrt} and Corollary~\ref{cor:majority_sqrt}. Write $R := \Z/p^2\Z$, call a residue class modulo $p$ in $R$ a \emph{fiber}, and recall that $K \subseteq R^\times$ \emph{pins zero} if it meets every unit-step $p$-term progression containing $0$. Throughout this section, logarithms are natural unless subscripted.
+
+\subsection{Nearest hits and the size of a fiber}
+
+Suppose $K \subseteq R^\times$ pins zero, write $n := |K| = p + m$, and let $\mathcal{D} := R^\times$, of size $P := p(p-1)$. For $D \in \mathcal{D}$, set
+\[
+ x_D := \min\{1 \le j < p : jD \in K\}, \qquad y_D := x_{-D}, \qquad g_D := p - x_D - y_D.
+\]
+Both minima exist by pinning. In fact $g_D \ge 0$; otherwise the $p$ consecutive multiples of $D$ with indices from $x_D - p$ to $x_D - 1$ contain $0$ and avoid $K$.
+
+For each $1 \le j < p$, exactly $n$ steps satisfy $jD \in K$. There are $n(p-1)$ incidences $(D,j)$, of which exactly $P$ are first hits $j = x_D$. Thus $m \ge 0$ and precisely $m(p-1)$ incidences are discarded when we keep only first hits. Each fixed value of $x_D$, or of $y_D$, occurs at most $n$ times. Summing the indices $j$ of all incidences gives $nP/2$. Each discarded index is at most $p-1$, so
+\begin{equation}\label{eq:sqrt_gsum}
+ \sum_{D \in \mathcal{D}} x_D \ge \frac{nP}{2} - m(p-1)^2, \qquad
+ \sum_{D \in \mathcal{D}} g_D = pP - 2\sum_{D \in \mathcal{D}} x_D \le mP.
+\end{equation}
+
+\begin{lemma}\label{lem:fiber}
+If a nonzero fiber contains $h$ points of $K$, then $h(p-h) \le m(p-1)$.
+\end{lemma}
+\begin{proof}
+For a nonzero residue $r$, write the points of $K$ in its fiber as $r + pz$ with $z \in T \subseteq \F_p$. For each $d \in \F_p^\times$, choose $1 \le j < p$ with $jd \equiv r \pmod p$. Consider the $p$ steps $D \equiv d \pmod p$ and the interval of indices $[j-p+1, j]$. For each $u \in K$ there is exactly one incidence $u = iD$ with $D$ among these steps and $i$ in the interval: reduction modulo $p$ determines $i$, which is nonzero and hence determines $D$. Each step has a hit, so the total excess of hits over one per step is $m$.
+
+Slide the interval one place to the left. Both intervals contain $0$. The term $jD$ is replaced by $jD - pd$. As $D$ varies, $jD$ runs once through the fiber. Exactly $h - |T \cap (T+d)|$ steps lose a hit without gaining one. Each must have had an extra hit before the slide, so this difference is at most $m$. Summing over $d \in \F_p^\times$ and using $\sum_{d \neq 0} |T \cap (T+d)| = h(h-1)$ gives $h(p-h) \le m(p-1)$.
+\end{proof}
+
+\begin{proof}[Start of the proof of Theorem~\ref{thm:pinning_sqrt}]
+Suppose there is no full nonzero fiber and $m < \sqrt{p}/1000$. Some fiber is occupied, so Lemma~\ref{lem:fiber} gives $m \ge 1$, hence $p > 10^6$ (and $m/p < 10^{-6}$). If $h \le p/2$, Lemma~\ref{lem:fiber} gives $h \le 2m$. If $h > p/2$, it gives $p - h < 2m$.
+
+We exclude the latter case first. There would be at most $3m$ points of $K$ outside this fiber. Choose a missing point $a$ in it. For every prime $q$ in $(p/2, p)$, the progression
+\[
+ \{ja/q \bmod p^2 : 0 \le j < p\}
+\]
+visits the fiber only at $a$, so it must hit $K$ elsewhere. Two of these progressions share only $0$ and $a$: indeed $jq' \equiv j'q \pmod{p^2}$ implies equality of the products as integers (since $0 \le jq', j'q < p^2$), and distinct primes $q, q'$ force $(j,j')$ to be $(0,0)$ or $(q,q')$.
+
+We give the elementary prime count for this range. Write $N = (p-1)/2$ and $\theta(t) = \sum_{q \le t,\; q\text{ prime}} \log q$. For integers $k \ge 1$, the primes in $(k, 2k]$ divide $\binom{2k}{k}$, so $\theta(2k) - \theta(k) \le 2k\log 2$. Iterating with the rounded halves $\lceil \lfloor t \rfloor / 2^i \rceil$ gives, for $1 \le t \le p$,
+\[
+ \theta(t) \le \big(2t + 2\lceil \log_2 p \rceil\big)\log 2,
+\]
+since $\lceil \lfloor t \rfloor / 2^i \rceil \le t/2^i + 1$. The largest coefficient in $(1+1)^{2N}$ gives the lower estimate in
+\[
+ 2N\log 2 - \log(2N+1) \le \log\binom{2N}{N}
+ \le \sqrt{2N}\log(2N) + \theta(2N/3) + \theta(2N) - \theta(N).
+\]
+Indeed, each prime contributes at most $\log(2N)$, since each prime power up to $2N$ contributes $0$ or $1$ to its exponent by the factorial formula; primes above $\sqrt{2N}$ occur at most once and those in $(2N/3, N]$ do not occur. It follows that
+\[
+ \theta(2N) - \theta(N) \ge \frac{2N}{3}\log 2 - (\sqrt{p} + 4)\log p > \frac{p}{10},
+\]
+using $\log p < \sqrt{p}/50$ for $p > 10^6$ (by monotonicity of $(\log p)/\sqrt{p}$). Thus more than $p/(10\log p) > 3m$ primes need distinct outside points, a contradiction. We may now assume that each fiber contains at most $2m$ points of $K$.
+\end{proof}
+
+\subsection{Two uses of ordered pairs (Nearest Hit Pairs)}
+
+Keep the assumptions of the contradiction and put $G := 32m$. Using $p > 10^6$ and $m/p < 10^{-6}$, we have
+\[
+ n < 1.001p, \qquad 2G < p/4, \qquad G^2 < 0.001024p, \qquad 26nG^2 < 0.027p^2.
+\]
+At most $P/32$ steps have $g_D > G$ by~\eqref{eq:sqrt_gsum}. At most $2mn$ ordered pairs of elements of $K$ lie in the same fiber, by summing $h^2 \le 2mh$ over the fibers.
+
+\begin{lemma}\label{lem:fractions}
+There is a set $Z$ of at most $26G^2$ positive integers with the following property. If $0 < z < B$ and $|B - p| \le 2G$, with $z, B$ integers and $z \notin Z$, then $z/B$ uniquely determines $(z,B)$ among all representations with these restrictions on numerator and denominator.
+\end{lemma}
+\begin{proof}
+Include in $Z$ every numerator $z$ of such a fraction whose reduced denominator $b$ is at most $4G$. For each $b \le 4G$, there are at most $1 + 4G/b$ multiples $B = kb$ in the interval $[p-2G, p+2G]$ and fewer than $b$ reduced numerators $a$, giving at most $b(1 + 4G/b) = b + 4G$ original numerators $z = ka$ (counting multiples $k > 1$ as well). Hence $|Z| \le \sum_{b \le 4G} (b + 4G) \le 26G^2$. A reduced denominator exceeding $4G$ has at most one multiple in the interval.
+\end{proof}
+
+\begin{lemma}\label{lem:first}
+All but fewer than $0.08p^2$ ordered pairs in $K^2$ can be written as
+\[
+ (x_E E, -y_E E), \qquad E \in \mathcal{D}, \quad 1 \le g_E \le G.
+\]
+\end{lemma}
+\begin{proof}
+If $g_E = 0$, the two points $u = x_E E$, $w = -y_E E$ have difference $pE$. This determines $E \bmod p$, then $u \bmod p$ determines $x_E$, and $u$ determines $E$. Hence there are at most $2mn$ such steps. Exclude them, the steps with $g_E > G$, and those with $x_E \in Z$. The last exclusion costs at most $26nG^2$ steps.
+
+Each remaining ordered pair determines the residue
+\[
+ \frac{u}{u - w} = \frac{x_E}{p - g_E} \pmod{p^2},
+\]
+where $u - w$ is a unit. Both numerator and denominator lie strictly between $0$ and $p$, so equal residues give equal rational fractions by cross multiplication. Lemma~\ref{lem:fractions} recovers $x_E$, hence $E$. The number of missing pairs is therefore at most
+\[
+ n^2 - P + 2mn + \frac{P}{32} + 26nG^2 < 0.08p^2. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:pinning_sqrt}]
+Select steps $D \in \mathcal{D}$ with $p/4 \le x_D < p$ and $x_D$ even. Their number is at least $n(3p/8 - 2) - m(p-1)$ by counting the corresponding incidences before discarding all but first hits. Write $x = x_D$ and $y = y_D$. Then $x_{2D} = x/2$ since $(x/2)(2D) = xD \in K$ and any earlier hit $j(2D)$ would give $2j < x$ at step $D$.
+
+Require $g = g_D \le G$ and $h = g_{2D} \le G$. This excludes at most $2P/32$ steps since doubling permutes $\mathcal{D}$. The pair of negative hits at the two steps is
+\begin{equation}\label{eq:sqrt_double}
+ (w, w') = (-yD, -2y_{2D}D) = (-yD, -(y+B)D), \qquad B = p + g - 2h.
+\end{equation}
+In fact $y = p - x - g$ and $2y_{2D} = 2p - x - 2h$. If $B = p$, the difference $w - w' = pD$ determines $D \bmod p$; then $w \bmod p$ determines $y$, and hence $w$ recovers $D$. These cases cost at most $2mn$ steps since the pair lies in one fiber.
+
+Exclude $B = p$ and $y \in Z$. The remaining steps give distinct pairs in~\eqref{eq:sqrt_double}. Indeed, $w' - w$ is a unit and $w/(w' - w) = y/B$ in $R$. Here $0 < y \le 3p/4$ and $3p/4 < B < 5p/4$, so both cross products for any two such fractions are smaller than $p^2$. Equality in $R$ implies equality over the rationals. Lemma~\ref{lem:fractions} recovers $y$ and $B$, and then $w$ recovers $D$. In total we have more than $0.26p^2$ distinct pairs, since
+\[
+ n\!\left(\frac{3p}{8} - 2\right) - m(p-1) - \frac{2P}{32} - 2mn - 26nG^2 > 0.26p^2.
+\]
+
+By Lemma~\ref{lem:first}, more than $0.18p^2$ of these pairs also have the form $(aE, -bE)$ for $a = x_E$, $b = y_E$, with $i = p - a - b \in [1, G]$. Thus $bw + aw' = 0$ in $R$. Substituting~\eqref{eq:sqrt_double} and cancelling $-D$ gives
+\[
+ y(p - i) + Ba \equiv 0 \pmod{p^2}.
+\]
+This positive integer is less than $(3/4 + 5/4)p^2 = 2p^2$, so it equals $p^2$. Since $B \neq p$ and $3p/4 < B < 5p/4$, we have $\gcd(B, p) = 1$; because any common divisor of $p - i$ and $B$ divides $p^2$, the equality forces $\gcd(p - i, B) = 1$. Hence $y(p - i) \equiv p^2 \pmod B$ determines $y$ uniquely in $(0, B)$.
+
+There are at most $3G$ choices of $B$ in $[p - 2G, p + G]$ other than $p$, and at most $G$ choices of $i$. Each $y$ occurs for at most $n$ steps, so the number of these pairs is at most $3nG^2 < 0.004p^2$, a contradiction.
+\end{proof}
+
+\subsection{A majority fiber}
+
+\begin{proof}[Proof of Corollary~\ref{cor:majority_sqrt}]
+Write $p - s$ for the number of points of $H$ in the chosen fiber, with $1 \le s < p/2$. Translate a missing point of that fiber to $0$ and discard the zero fiber. Every unit-step progression through $0$ visits this fiber only at the missing point. The remaining units therefore pin zero, and no fiber is full. By Theorem~\ref{thm:pinning_sqrt}, writing $F = \sqrt{p}/1000$,
+\[
+ |H| - 2p \ge F - s.
+\]
+The high digits in the original majority fiber have intersection at least $p - 2s > 0$ with every translate. The positive-overlap case of Theorem~\ref{thm:stability}(1) gives
+\[
+ |H| - 2p \ge \left\lceil \frac{(p-s)s}{p-1} \right\rceil - 1 \ge \frac{s}{2} - 1.
+\]
+Taking weights $1/3$ and $2/3$ gives $(F - 2)/3$, which is at least $F/5$ for $F \ge 5$. For $F < 5$, the bound $|H| - 2p \ge 1$ from Theorem~\ref{thm:gap} suffices (since $F/5 < 1$).
+\end{proof}
+
+\section{Explicit Threshold and Carry-Moment Criterion via Opposite Columns}\label{sec:carry_criterion}
+
+In this section we prove Theorem~\ref{thm:carry_criterion} and Corollary~\ref{cor:p125441}. Throughout, assume $p \ge 120000$ is prime and write $R := \Z/p^2\Z$. Note that the carry moments $c_j$ ($3 \le j \le p-2$ odd) and even moment kernel $K(z)$ defined in Section~\ref{sec:intro} are local to this criterion and distinct from the earlier notation $c_x$ in Section~\ref{sec:fieldsum} and pinning sets $K$ elsewhere.
+
+\subsection{The majority case and explicit $2p+2$ bound}\label{subsec:carry_majority}
+
+For $|H| \le 2p+2$, the carry-intersection bound of Theorem~\ref{thm:stability} gives, for each $h = h_z$, either
+\[
+ |H| \ge 2p - 2 + h \qquad\text{or}\qquad
+ |H| \ge 2p - 1 + \left\lceil \frac{h(p-h)}{p-1} \right\rceil.
+\]
+The second applies if the high digits in that fiber meet every translate, in particular when $h > p/2$. Thus every $h$ is at most $4$ or at least $p-3$, since $h(p-h) > 3(p-1)$ on $[5, p-4]$.
+
+In the majority case, translate a missing point of the majority fiber to $0$ and delete that fiber. The remaining set $A$ consists of units and meets every unit-step progression through $0$. It meets every nonzero fiber and has size $n = p + m \le p + 5$. Each nonzero fiber contains at most $7$ points of $A$ by occupation of the other $p-2$ fibers.
+
+We adapt the two ordered-pair counts of Section~\ref{sec:sqrt_pinning} using the following direct count of collisions. Consider a family of objects distinguished by pairs $(u, w) \in A^2$ and fractions $z/B$ with $0 < z < B$ integers. Assume the pair determines the rational fraction and the pair together with its representation $(z, B)$ determines the object. Suppose each fixed $(z, B)$ occurs at most $n$ times and the possible $B$ lie in an interval of length $L$ (the integer difference of the endpoints). Then the number of objects exceeds the number of distinct pairs by at most
+\[
+ n \sum_{b=1}^{L} \varphi(b) \lfloor L/b \rfloor = \frac{n L (L+1)}{2}.
+\]
+Indeed, for each reduced fraction of denominator $b$, keep its first allowed representation; at most $\lfloor L/b \rfloor$ others are possible. Losing at most $n$ objects per other representation leaves an injection. The identity follows by summing $\sum_{b \mid j} \varphi(b) = j$ for $1 \le j \le L$.
+
+Put $P := p(p-1)$, and for $D \in R^\times$ let $x_D$ be the least positive $j < p$ with $jD \in A$. Set $y_D := x_{-D}$ and $\gamma_D := p - x_D - y_D$. As in Section~\ref{sec:sqrt_pinning}, these indices exist with $\gamma_D \ge 0$, $m \ge 0$, each fixed $x_D$ or $y_D$ occurs at most $n$ times, and
+\[
+ \sum_{D \in R^\times} x_D \ge \frac{nP}{2} - m(p-1)^2, \qquad
+ \sum_{D \in R^\times} \gamma_D = pP - 2\sum_{D \in R^\times} x_D \le mP.
+\]
+At most $P/8$ steps have $\gamma_D > 40$.
+
+First count pairs $(u, w) = (x_E E, -y_E E)$ at steps $E \in R^\times$ with $1 \le \gamma_E \le 40$. If $\gamma_E = 0$, the difference $u - w = pE$ determines $E \bmod p$, then $u$ determines $x_E$ and $E$. Thus at most $7n$ such steps are excluded by the count of ordered pairs in the same fiber. For retained steps, $u/(u - w) = x_E/(p - \gamma_E)$ in $R$. Both cross products are below $p^2$, so this recovers the rational fraction, and its representation with $u$ recovers $E$. The denominator interval $[p-40, p-1]$ has length $39$. At most
+\[
+ n^2 - P + \frac{P}{8} + 7n + 780n
+\]
+pairs of $A^2$ are missing from this first family.
+
+Now select steps $D \in R^\times$ with even $x = x_D > 80$. Then $x_{2D} = x/2$ since any earlier hit would give a smaller $x_D$. Require $\gamma_D, \gamma_{2D} \le 40$. Writing $y = y_D$, we obtain pairs
+\[
+ (w, w') = (-yD, -2y_{2D}D) = (-yD, -(y+B)D), \qquad
+ B = p + \gamma_D - 2\gamma_{2D} \in [p-80, p+40].
+\]
+When $B = p$, the difference $w - w' = pD$ and the point $w$ recover $D$ as before; discard these at most $7n$ steps. Otherwise $w/(w' - w) = y/B$ in $R$, with $0 < y \le p - 81 < B$ and $(p-81)(p+40) < p^2$. This recovers the rational fraction, whose representation recovers $D$ from $w$. Using interval length $120$, we have at least
+\[
+ n\!\left(\frac{p-1}{2} - 40\right) - m(p-1) - \frac{2P}{8} - 7n - 7260n
+\]
+distinct pairs. The first two terms give a lower bound for the number of eligible first hits after discards, and doubling permutes $R^\times$.
+
+For a common pair $(w, w') = (aE, -bE)$, write $i = p - a - b \in [1, 40]$. Then $bw + aw' = 0$ gives $y(p - i) + Ba \equiv 0 \pmod{p^2}$. This positive integer is below $2p^2$ since $y \le p - 81$, $a < p$, and $B \le p + 40$, so it equals $p^2$. As $p \nmid B$, we get $\gcd(B, p - i) = 1$, so $B, i$ determine $y \in (0, B)$. There are at most $120 \cdot 40 n = 4800n$ common pairs. Subtracting the first family's missing count and this upper bound from the second family's lower count leaves
+\[
+ n\!\left(\frac{p-1}{2} - 40\right) - m(p-1) + \frac{5P}{8} - n^2 - 12854n > 0.
+\]
+Indeed, using $p \le n \le p+5$ gives a lower bound of $p^2/8 - 12912p - 64300$, which is positive for every $p \ge 120000$. This proves the majority assertion. Since $|H| \ge 2p+1$ by Theorem~\ref{thm:gap} and equality requires a majority fiber by Theorem~\ref{thm:elim}, we also obtain $|H| \ge 2p+2$ without assuming a majority. This proves Theorem~\ref{thm:carry_criterion}(1).
+
+\subsection{A moment identity at each large column}\label{subsec:carry_moments}
+
+We use the coefficient method of Lemma~\ref{lem:ag2p} and the proofs of Theorems~\ref{thm:rigidity} and~\ref{thm:stability}, comparing the identities at several deleted columns. It suffices in Theorem~\ref{thm:carry_criterion}(3) to exclude size $2p+2$, since a smaller fiber-free hitting set could be enlarged to that size while keeping at most $p-1$ points per fiber. Assume henceforth $|H| = 2p+2$. By the first paragraph of Subsection~\ref{subsec:carry_majority} and Theorem~\ref{thm:carry_criterion}(1), all occupancies lie in $\{1,2,3,4\}$. Let $U, V, W \subseteq \F_p$ be the sets of residues with occupancy $1, 3, 4$, respectively, with sizes $u, v, w$. Then
+\[
+ e_z := h_z - 2, \qquad \sum_{z \in \F_p} e_z = 2, \qquad v + 2w = u + 2.
+\]
+Translate $H$ so that $\mu_1 = 0$, where $\mu_i := \sum_{z \in \F_p} e_z z^i \in \F_p$; this is possible since $\mu_0 = 2 \neq 0$ in $\F_p$.
+
+Define the monic rational function with a quadratic polynomial part,
+\[
+ R_0(X) := \prod_{z \in \F_p} (X - z)^{e_z}
+         = \frac{\prod_{z \in V} (X - z) \prod_{z \in W} (X - z)^2}{\prod_{z \in U} (X - z)}.
+\]
+Its simple pole at $z \in U$ has residue $\rho_z \in \F_p^\times$. Write
+\[
+ H_\ell(X) := \sum_{z \in \F_p} e_z (z + X)^\ell, \qquad
+ Q_\ell(X) := \sum_{z \in U} \rho_z (z + X)^\ell \qquad (\ell \ge 0).
+\]
+
+Fix $r \in V \cup W$, put $X = -r$ for evaluation, and express the fiber of $H - r$ at $y$ as $y + pT_y$, using $0 \le y < p$ and $T_y \subseteq \F_p$. Thus $|T_y| = h_{r+y}$. Let $S_y := \sum_{z \in T_y} z \in \F_p$. For $k = 1, \dots, p-1$, in the high-digit diagram of $k(H - r)$ the entries over $[ky]$ are $kz + \lfloor ky/p \rfloor$. Form the polynomial
+\[
+ P_k(A, B) := \prod_{y=1}^{p-1} \prod_{z \in T_y} \big(A + [ky]B - kz - \lfloor ky/p \rfloor\big) \in \F_p[A, B].
+\]
+If $P_k(A, B) \neq 0$ at a field point $(A, B) \in \F_p^2$, the progressions with terms $pA + j(1 + pB)$, for $0 \le j < p$ and $1 \le j \le p$, miss all nonzero columns, so $A, A+1 \in kT_0$. This is impossible unless $1/k$ is a nonzero difference in $T_0$.
+
+As in~\eqref{eq:fieldsum}, the sum over $\F_p^2$ of a polynomial of degree at most $2p-1$ is its coefficient of $A^{p-1}B^{p-1}$. Put
+\[
+ T(Z) := \prod_{y=1}^{p-1} (Z + y)^{h_{r+y}-1}, \qquad C := T(0), \qquad G(Z) := (Z^{p-1} - 1)T(Z).
+\]
+At a quadruple ($r \in W$), $P_k$ has degree $2p-2$ and its sum is $C - 1$ by its top part ($\deg T = p-1$). Some $k \in \F_p^\times$ avoids all nonzero differences in $T_0$ since there are at most $12$. Hence $C = 1$ and the sum of $P_k$ vanishes for every $k$. When there is only one possible $A$ for a nonzero value, the sum of $A P_k$ therefore also vanishes.
+
+Use the sum of $P_k$ at a triple and of $-A P_k$ at a quadruple. In each case exactly one constant term is used. After dropping a common minus sign and $k^{p-1} = 1$, these sums give
+\[
+ F(k) := \sum_{y=1}^{p-1} \beta_y \big(k S_y + h_{r+y}\lfloor ky/p \rfloor\big),
+ \qquad
+ \beta_y :=
+ \begin{cases}
+  [Z^{p-1}]\big(G(Z)/(Z+y)\big) & r \in V,\\
+  -[Z^{p-2}]\big(G(Z)/(Z+y)\big) & r \in W.
+ \end{cases}
+\]
+Here the coefficient is taken after polynomial division; the factor $k^{p-1} = 1$ comes from the $p-1$ factors contributing a $B$. At a triple, $F$ is supported on $k$ with $1/k$ one of at most $3$ differences modulo sign. At a quadruple, only differences occurring at least twice up to sign among the $6$ unordered pairs in $T_0$ can contribute.
+
+In fact, there are at most $2$ such repeated classes at a quadruple. Otherwise the $6$ pairs form $3$ classes of $2$. If two equal lengths share a vertex, normalize the points in $\F_p$ to $0, 1, 2, t$; then the distances from $t$ must include a pair equal up to sign, giving $t = 1/2$ or $3/2$ (the midpoint $1$ is occupied), and the remaining distance $3/2$ up to sign cannot equal $2$ up to sign. If each class is a matching, normalize two disjoint equal lengths to the pairs $(0,1)$ and $(t, t+1)$; the pairs of length $t$ are also matched, leaving lengths $t+1$ and $t-1$, unequal up to sign in $\F_p$.
+
+Put $f_y := h_{r+y} \beta_y$ and $M_j := \sum_{y=1}^{p-1} f_y y^j \in \F_p$. Expansion at $Z = 0$ gives
+\begin{equation}\label{eq:carry_beta}
+ \beta_y =
+ \begin{cases}
+  (C - T(-y))/y - 1 & r \in V,\\
+  1 - T(-y) & r \in W.
+ \end{cases}
+\end{equation}
+Indeed, $[Z^{p-1}]T(Z)/(Z+y) = T(-y)/y + 1$ for monic $T$ of degree $p$, and $[Z^{p-2}]T(Z)/(Z+y) = 1 - T(-y)$ for monic $T$ of degree $p-1$.
+
+We have $M_1 = 0$: in the homogeneous product $\prod_{y=1}^{p-1} (A + yB)^{h_{r+y}}$ take the partial derivative in $B$, multiplying by $-A$ in the quadruple case; the coefficient of $A^{p-1}B^{p-1}$ is $M_1$ by the product rule, and vanishes because differentiation brings down $p$.
+
+To evaluate the remaining moments, use
+\[
+ \prod_{z \in \F_p} (L - z)^{h_z - 1} = (L^p - L) R_0(L).
+\]
+At $L = r$, the first nonzero Taylor coefficient on the left is $(-1)^{\deg T} C$, of order $h_r - 1$. Thus $R_0'(r) = C$ at a triple, and $R_0$ has quadratic coefficient $-C = -1$ at a quadruple. Also $T(-y) = 0$ unless $r + y \in U$; in the latter case substituting $L = r + y$ gives $(-1)^{\deg T} y^{h_r - 1} T(-y) = -\rho_{r+y}$. From~\eqref{eq:carry_beta}, since $\sum_{y \neq 0} y^i = 0$ for $1 \le i \le p-2$, we obtain, for odd $3 \le j \le p-2$,
+\begin{equation}\label{eq:carry_M}
+ M_j =
+ \begin{cases}
+  C H_{j-1}(X) - H_j(X) - Q_{j-3}(X) & r \in V,\\
+  H_j(X) + Q_{j-3}(X) & r \in W,
+ \end{cases}
+ \qquad X = -r.
+\end{equation}
+
+For these odd $j$, write $L(y) := \sum_{k=1}^{p-1} k^{-j} \lfloor ky/p \rfloor \in \F_p$. The value depends only on $y \bmod p$, since $\sum_{k=1}^{p-1} k^{1-j} = 0$. By $\lfloor kyz/p \rfloor = z\lfloor ky/p \rfloor + \lfloor [ky]z/p \rfloor$ and a change of variables, we have $L(yz) = zL(y) + y^j L(z)$ for units $y, z$. Interchanging $y$ and $z$ and setting $z = g$ yields $L(y) = c_j(y^j - y)$. Therefore,
+\begin{equation}\label{eq:carry_rank}
+ c_j M_j = \sum_{k \neq 0} k^{-j} F(k)
+         = \sum_{d \in S} d^j \big(F(d^{-1}) - F(-d^{-1})\big),
+\end{equation}
+where $S$ represents the possible differences up to sign described above; the $S_y$ terms disappear and we used $M_1 = 0$. Since $|S| \le 3$, every $4 \times 4$ matrix $(c_j M_j)_{j = a+2b+2d,\; 0 \le b,d < 4}$ with admissible indices is singular, as each summand in~\eqref{eq:carry_rank} contributes a matrix of rank at most $1$.
+
+\subsection{Bounding the number of exceptional fibers}\label{subsec:carry_bounding}
+
+Assume Test~A. Our use of the occupancy polynomial extends the derivative argument in the proof of Theorem~\ref{thm:elim}. For a quadruple, insert~\eqref{eq:carry_M} into the determinant with start $a = 3$. The resulting polynomial in $X$ has degree $36$ with leading coefficient $2^4 D_3$, since $\deg Q_{j-3} \le j-3$, $H_j$ has leading term $2X^j$, and the four indices along each permutation sum to $36$. Its roots include $-r$ for all $r \in W$, so $w \le 36$.
+
+For a triple, put $Y := C - X$ and define
+\[
+ B_j(X) := H_j(X) - X H_{j-1}(X) + Q_{j-3}(X).
+\]
+The polynomials
+\[
+ P_a(X, Y) := \det\big(c_j (Y H_{j-1}(X) - B_j(X))\big)_{j = a+2b+2d,\; 0 \le b,d < 4}
+\]
+vanish at $(-r, C + r)$ for each triple $r \in V$. We separate two cases.
+
+\emph{Case 1: A first nonzero moment.}
+Suppose $t \in [2, 15]$ is the first positive index with $\mu_t \neq 0$. The formal Laurent expansion at infinity is
+\[
+ R_0(Z) = Z^2 \big(1 - \mu_t Z^{-t}/t + O(Z^{-t-1})\big).
+\]
+Indeed, the logarithmic derivative of $\prod_z (1 - zs)^{e_z}$ is $-\sum_{\ell \ge 1} \mu_\ell s^{\ell - 1}$, giving the coefficients up to order $t < p$ by comparison. The proper fraction part is $\sum_{z \in U} \rho_z/(Z - z)$. Thus when $t \ge 3$, $\sum_{z \in U} \rho_z z^i$ is $0$ for $0 \le i < t - 3$ and equals $-\mu_t/t$ for $i = t - 3$.
+
+Now $H_j - X H_{j-1} = \sum_z e_z z (z + X)^{j-1}$. Consequently $B_j$ has degree at most $j - t$ with coefficient $\mu_t b_t(j)$ at that degree for $j \ge t$, and vanishes for $j < t$. For $t = 2$, the $Q$ term has strictly smaller degree. With $Z$ an indeterminate, the coefficient of $X^{4a + 24 - 4t}$ in $P_a(X, \mu_t X^{1-t} Z)$ is $\mu_t^4 L_{a,t}(Z)$, with no higher power of $X$; this follows termwise, also when the exponents are negative.
+
+Take $a = 3$ and $a' = a_t$. Form the Sylvester determinant in $Y$ with both degrees padded to $4$. A simultaneous finite root makes this determinant $0$ at its $X$ coordinate, including when specialized degrees drop. The determinant is homogeneous of degree $4$ in each list of coefficients. Substituting $Y = sZ$ multiplies it by $s^{16}$, directly by the column and row powers of $s$ (the sum of the eight column exponents minus the two sets of four row shifts gives $28 - 12 = 16$). Therefore the determinant before substitution, a polynomial in $X$, has degree
+\[
+ 4(36 - 4t) + 4(4a' + 24 - 4t) - 16(1 - t) = 224 + 16a' - 16t \le 288.
+\]
+Indeed, each of the two substituted polynomials contributes $(\mu_t^4)^4$ to the leading term of their Sylvester determinant. Dividing by $(\mu_t X^{1-t})^{16}$ therefore leaves the leading coefficient
+\[
+ \mu_t^{16} \operatorname{Syl}_{4,4}(L_{3,t}, L_{a',t}).
+\]
+This is nonzero since $\mu_t \neq 0$ and Test~A holds, with the first polynomial of degree $4$. Equivalently, a relation between the two coprime polynomials with multipliers of degree at most $3$ would force the second multiplier to be divisible by the first polynomial. Thus $v \le 288$.
+
+\emph{Case 2: Vanishing moments.}
+Suppose $\mu_1, \dots, \mu_{15}$ all vanish. The same expansion gives $H_j = 2X^j$ for $1 \le j \le 15$ and $Q_{j-3} = 0$ for $3 \le j \le 15$. For nonzero $r$, the first determinant now rules out quadruples and forces $C = X = -r$ at every triple; in fact its values are $16 D_3 X^{36}$ and $16 D_3 X^{32}(C - X)^4$, respectively.
+
+Write $A(Z) := \prod_{r \in V} (Z - r)$ and $B(Z) := \prod_{z \in U} (Z - z)$. If there are no quadruples, then $v = u + 2$ and $A' + ZB$ vanishes at all nonzero roots of $A$, since $R_0'(r) = -r$. It has degree $v - 1$ and leading coefficient $v + 1 \neq 0$ (as $u + v \le p$). Hence $0$ is a triple and $A' + ZB = (v+1)A/Z$. Evaluating at $0$ gives $A'(0) = (v+1)A'(0)$, impossible.
+
+Otherwise the only quadruple is $0$ and $v = u$. We have $R_0 = Z^2 A/B$, so $ZA' + B$ vanishes at every root of $A$ and equals $(v+1)A$ by leading coefficients (also for $v = 0$). But $A(0)/B(0) = -1$ by the quadratic coefficient at the quadruple, hence $v + 2 = 0$ in $\F_p$, impossible since $2v + 1 \le p$.
+
+This finishes Case~2 and gives $u + v + w = 2v + 3w - 2 \le 682$, proving the first bound of Theorem~\ref{thm:carry_criterion}(2).
+
+\subsection{Binary carries, Opposite Columns, and sharper thresholds}
+
+\emph{Binary carries.}
+At any triple or quadruple $r \in V \cup W$, take the sum of $P_k$ at a triple and of $B P_k$ at a quadruple. This gives, up to a nonzero sign and power of $k$, the identity
+\[
+ \sum_{y=1}^{p-1} \widetilde{\beta}_y \big(k S_y + h_{r+y}\lfloor ky/p \rfloor\big) = 0,
+ \qquad \widetilde{\beta}_y := [Z^{p-1}]\frac{G(Z)}{Z+y},
+\]
+whenever $1/k$ is not a nonzero difference in $T_0$. This holds for every positive integer lift of such a residue (every integer lift of a good multiplier stays a unit, and replacing $k$ by $k + pq$ merely shears $B$ to $B - q/k$ in the field sum). At a double column, $T(-y) = 0$ and
+\[
+ h_{r+y}\widetilde{\beta}_y = \frac{2C}{y} - 2\1_{r \in V}.
+\]
+Indeed, dividing $T$ by $Z + y$ gives a monic polynomial of degree $p - 1$ or $p - 2$, respectively. Denote the error from this formula at each column by $\lambda_y$, which is supported on at most $u + v + w - 1$ indices.
+
+For $1 \le b \le p - 2$, put $\Delta_b(z) := \lfloor (z + [bz])/p \rfloor \in \{0,1\}$ for $1 \le z < p$. For some $b$, we have $A_b := \sum_{z=1}^{p-1} \Delta_b(z)/z \neq 0$ in $\F_p$, since for fixed $z$ there are $z - 1$ carries over these $b$, giving $\sum_{b=1}^{p-2} A_b = -1$ in $\F_p$. Fix such a $b$. For at least $p - 37$ nonzero $k$, the identity holds at $k, bk, (b+1)k$, since there are at most $12$ forbidden residues at each argument. Subtracting the first two identities from the third and putting $z = [ky]$ yields
+\[
+ \sum_{y=1}^{p-1} \lambda_y \Delta_b([ky])
+ = -2C k A_b + 2\1_{r \in V} \sum_{z=1}^{p-1} \Delta_b(z).
+\]
+The right-hand side is injective in $k$, while the left-hand side takes at most $2^{u+v+w-1}$ values. A triple or quadruple exists by $|H| = 2p+2$, so
+\begin{equation}\label{eq:carry_exp}
+ p - 37 \le 2^{u+v+w-1} \le 2^{681}.
+\end{equation}
+This establishes the large-prime alternative of Theorem~\ref{thm:carry_criterion}(3).
+
+\emph{Opposite Columns.}
+Assume Test~B as well. For the original weights in~\eqref{eq:carry_beta}, define
+\[
+ Y(y) := y(f_y - f_{-y}), \qquad y \in \F_p^\times/\{\pm 1\}.
+\]
+The even function $Y$ has moments $\sum_{y \bmod \pm 1} Y(y) y^{2i} = M_{2i+1}$. Summing a geometric progression over $0 \le i < N$ and using $M_1 = 0$, equation~\eqref{eq:carry_rank} yields
+\begin{equation}\label{eq:carry_kernel}
+ N Y(y) = \sum_{d \in S} d\big(F(d^{-1}) - F(-d^{-1})\big) K(d/y).
+\end{equation}
+For some common nonzero scale $\delta \in \F_p^\times$ and some $\lambda \in \F_p \setminus \{0,1\}$, every difference $d$ of $3$ digits has the form $d = \pm \delta a$ with $a \in S_\lambda$ (representing $\{1, \lambda, 1 - \lambda\}$ modulo sign). The same representation holds for any set of at most $2$ nonzero differences, hence for our quadruple weights as well. In~\eqref{eq:carry_kernel}, put $z = \delta/y$, so that $K(d/y) = K(az)$ (by evenness of $K$) and $y \mapsto z$ permutes $\F_p^\times/\{\pm 1\}$; keep each sign class only once and give unused columns coefficient $0$.
+
+Outside at most $681$ arguments $y$ (each remaining exceptional column $x \neq r$ spoils only the sign class of $x - r$), both opposite columns are doubles. At such $y$, by~\eqref{eq:carry_beta}, we have $Y(y) = 4C$ for a triple and $Y(y) = 0$ for a quadruple. One of the $682$ disjoint groups in Test~B therefore consists entirely of rows where $Y$ has the stated constant value. Full column rank forces both this constant and every coefficient on the right-hand side of~\eqref{eq:carry_kernel} to vanish. Since $C \neq 0$, no triple exists. At every quadruple $Y$ is identically $0$, so $M_3 = 0$. Thus every $-r$ with $r \in W$ is a root of $H_3 + Q_0$, a cubic of leading coefficient $2$. Hence $w \le 3$, $u = 2w - 2$, and $u + v + w - 1 \le 6$, contradicting~\eqref{eq:carry_exp} and proving the Test~B alternative of Theorem~\ref{thm:carry_criterion}(3).
+
+\emph{Sharper thresholds.}
+In fact, the bound $682$ in Theorem~\ref{thm:carry_criterion}(2) can be lowered to $596$. The maximum of $224 + 16a_t - 16t$ over $2 \le t \le 15$ is $272$, attained at $t = 2$ (the starts are $a_t = 5, 7, 9$ for $2 \le t \le 11$, $12 \le t \le 13$, and $14 \le t \le 15$, respectively); hence $v \le 272$. At a quadruple, the matrix in the first paragraph of Subsection~\ref{subsec:carry_bounding} has rank at most $2$ by~\eqref{eq:carry_rank}, since at most $2$ differences up to sign can contribute. Its determinant therefore vanishes with multiplicity at least $2$ at $X = -r$: in every linear term of the expansion about this point, three columns are unchanged and hence linearly dependent. Thus $2w \le 36$ and
+\[
+ u + v + w = 2v + 3w - 2 \le 596.
+\]
+Consequently~\eqref{eq:carry_exp} gives $p - 37 \le 2^{595}$ under Test~A in a putative equality case. Likewise, the Opposite Columns argument needs only $596$ disjoint groups of full column rank (still assuming every $c_j \neq 0$ for odd $3 \le j \le p-2$), since at most $595$ arguments can be exceptional. This proves the sharpened statements in Theorem~\ref{thm:carry_criterion}(2) and~(3). The computation below tests the original, more demanding $682$-group count of Test~B.
+
+\subsection{A finite example ($p = 125441$)}\label{sec:carry_example}
+
+Here are the parameters and instructions to reproduce the computation for Corollary~\ref{cor:p125441}. Trial division through $\lfloor \sqrt{125441} \rfloor$ verifies primality. Use $g = 3$: check $p - 1 = 2^9 \cdot 5 \cdot 7^2$ and $g^{(p-1)/q} \not\equiv 1 \pmod p$ for $q = 2, 5, 7$. With this generator, pairing terms $k$ and $p - k$ gives
+\[
+ c_j = \frac{-2\sum_{1 \le k < p/3} k^{-j}}{3^j - 3} \in \F_p,
+\]
+since $\lfloor 3k/p \rfloor$ equals $0$ on $1 \le k < p/3$, $1$ on $p/3 < k < 2p/3$, and $2$ on $2p/3 < k \le p-1$. Compute these sums for all odd $3 \le j \le p - 2$: all $62719$ values are nonzero. We obtain $D_3 = 66399$. For each $t = 2, \dots, 15$, expand the two determinants by permutations and use polynomial division in $\F_p[Z]$; all fourteen gcds are constant. As additional checks, the padded Sylvester determinants in increasing order of $t$ are
+\[
+\begin{array}{rrrrrrr}
+82295&30650&75309&1394&27607&69404&58593\\
+51692&24923&45209&8228&9774&85796&95670 .
+\end{array}
+\]
+
+Evaluate $K(z)$ by Horner's rule in $z^2$ for $1 \le z \le N$, and extend by evenness. For each integer $\lambda = 2, \dots, p - 1$, use the following $684$ disjoint groups, each of $4$ rows:
+\[
+ z = 3^{4m+j}, \qquad 0 \le j < 4, \quad 0 \le m < 684.
+\]
+The exponents are distinct and below $N$. Within each group, subtract the first row from the others and discard the constant column and the first row. If $s = |S_\lambda|$, count the group when the determinant of the first $s$ remaining rows is nonzero (one column per distinct class up to sign). Over all $125439$ values of $\lambda$, the minimum count is $682$, attained for instance at $\lambda = 53460$. This verifies Test~B and establishes Corollary~\ref{cor:p125441}. Two implementations by the same investigator checked the criterion. The formulas above suffice to rerun both tests with exact field arithmetic, without enumerating hitting sets.
+
 \section{Explicit Finite Examples and Open Questions}\label{sec:finite}
 For primes $p \ge 5$, let $f(p)$ denote the minimum size of a fiber-free $p$-AP hitting set in $\Z/p^2\Z$.
 
@@ -881,15 +1314,15 @@ In each prime's column, all listed fibers are pairwise distinct and disjoint fro
 \end{remark}
 
 \begin{remark}[Open problems]
-Theorems~\ref{thm:gap}, \ref{thm:upper3p4}, and~\ref{thm:upper_asymp} together with Corollary~\ref{cor:all} show that $11 \le f(5) \le 12$, $15 \le f(7) \le 17$, $f(p) \ge 2p+1$ for every prime $p \ge 5$, and
+Theorems~\ref{thm:gap}, \ref{thm:upper3p4}, \ref{thm:upper_asymp}, and~\ref{thm:carry_criterion} together with Corollaries~\ref{cor:all} and~\ref{cor:p125441} show that $11 \le f(5) \le 12$, $15 \le f(7) \le 17$, $f(p) \ge 2p+1$ for every prime $p \ge 5$, $f(p) \ge 2p+2$ for every prime $p \ge 120000$ (with $f(125441) \ge 250885$), and
 \[
 2p + 2 \le f(p) \le 3p - 3 - \left\lfloor \frac{\ln p}{40\ln\ln p} \right\rfloor
 \]
-for all sufficiently large primes $p$. Lifting the unconditional lower bound from $2p+1$ to $2p+2$ over the full prime range (in particular, for every prime $p \ge 11$ or $p \ge 5$) remains open; by Theorem~\ref{thm:elim}, for $p \ge 11$ this reduces to strengthening the single-point pinning bound (Theorem~\ref{thm:pinning}) from $|K| \ge p+2$ to $|K| \ge p+3$ and establishing the corresponding two-point pinning bound $|K| \ge p+4$, where the two-point pinning condition requires $K \subseteq (\Z/p^2\Z)\setminus p\Z/p^2\Z$ (with $1 \le h_x \le p-1$ for all $x \neq 0$) to meet every unit-step $p$-AP passing through \emph{either} of two specified distinct omitted points of $p\Z/p^2\Z$ (a unit-step $p$-AP visits each fiber once, so it cannot contain both). More broadly, while Theorem~\ref{thm:pinning_power} and Corollary~\ref{cor:majority} establish a power lower bound $c' p^{1/7}(\log p)^{-8/7}$ on the excess above $2p$ whenever some fiber contains more than $p/2$ points of $H$ (for all sufficiently large primes $p$), neither Corollary~\ref{cor:all} nor Corollary~\ref{cor:majority} establishes a growing excess above $2p$ when every fiber has size at most $p/2$. Closing this small-fiber regime, sharpening the single-point pinning exponent $1/7$, and determining the true asymptotic behavior of $f(p)$---in particular, whether $f(p) = (2 + o(1))p$, $(3 - o(1))p$, or an intermediate linear rate---remain open. Via Proposition~\ref{prop:fourier}, sharp pinning bounds for small primes are closely tied to lower-tail estimates on the averaged primitive character sum $\mu(\chi)$ over $(\Z/p^2\Z)^\times$.
+for all sufficiently large primes $p$. Lifting the unconditional lower bound from $2p+1$ to $2p+2$ over the remaining small-prime range $5 \le p < 120000$ remains open; by Theorem~\ref{thm:elim}, for $p \ge 11$ this reduces to strengthening the single-point pinning bound (Theorem~\ref{thm:pinning}) from $|K| \ge p+2$ to $|K| \ge p+3$ and establishing the corresponding two-point pinning bound $|K| \ge p+4$, where the two-point pinning condition requires $K \subseteq (\Z/p^2\Z)\setminus p\Z/p^2\Z$ (with $1 \le h_x \le p-1$ for all $x \neq 0$) to meet every unit-step $p$-AP passing through \emph{either} of two specified distinct omitted points of $p\Z/p^2\Z$ (a unit-step $p$-AP visits each fiber once, so it cannot contain both). Likewise, whether $f(p) \ge 2p+3$ holds unconditionally for all primes $p \ge 120000$ remains open. More broadly, while Theorem~\ref{thm:pinning_sqrt} and Corollary~\ref{cor:majority_sqrt} establish an explicit square-root lower bound $|H| \ge 2p + \sqrt{p}/5000$ for every prime $p \ge 5$ whenever some fiber contains more than $p/2$ points of $H$, a growing excess above $2p$ when every fiber has size at most $p/2$ remains open. Closing this small-fiber regime, sharpening the single-point pinning exponent $1/2$, and determining the true asymptotic behavior of $f(p)$---in particular, whether $f(p) = (2 + o(1))p$, $(3 - o(1))p$, or an intermediate linear rate---remain open. Via Proposition~\ref{prop:fourier}, sharp pinning bounds for small primes are closely tied to lower-tail estimates on the averaged primitive character sum $\mu(\chi)$ over $(\Z/p^2\Z)^\times$.
 \end{remark}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{11}
 \bibitem{BSe} S.~Ball and O.~Serra, \emph{Punctured Combinatorial Nullstellens\"atze}, Combinatorica \textbf{29} (2009), no.~5, 511--522.
